@@ -1,0 +1,37 @@
+﻿@using EntityLayer.Concrete
+@model List<Contact>
+
+<div class="section px-2 px-lg-4 pb-4 pt-5 mb-5" id="contact">
+    <div class="container-narrow">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="mt-3 px-1">
+                        <div class="h5">@item.ContactTitle</div>
+                        <p>@item.ContactDescription</p>
+                    </div>
+                    <div class="mt-3 px-1">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="pb-1">Email:</div>
+                            </div>
+                            <div class="col-sm-10">
+                                <div class="pb-1 fw-bolder">@item.ContactMail</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="pb-1">Phones:</div>
+                            </div>
+                            <div class="col-sm-10">
+                                <div class="pb-1 fw-bolder">+90 @item.ContactPhone</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+     </div>
+</div>
+
+
+

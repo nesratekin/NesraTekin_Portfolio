@@ -1,0 +1,52 @@
+﻿@using EntityLayer.Concrete
+@model List<Feature>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .table-responsive {
+        width: 1200px;
+        margin-left: 250px;
+    }
+</style>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header border-0">
+                    <h3 class="mb-0">Feature List Table</h3>
+                </div>            
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Header</th>                       
+                                <th scope="col">Update</th>                       
+                                                 
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.FeatureID</td>
+                                    <td>@item.FeatureTitle</td>
+                                    <td>@item.FeatureName</td>
+                                    <td>@item.FeatureHeader</td>       
+                                    
+                                    <td><a href="/Feature/UpdateFeature" class="btn btn-outline-info btn-sm">Update</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

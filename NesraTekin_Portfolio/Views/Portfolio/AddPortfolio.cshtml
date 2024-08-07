@@ -1,0 +1,26 @@
+﻿@using EntityLayer.Concrete
+
+@{
+    ViewData["Title"] = "AddPortfolio";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    form {
+        width: 1200px;
+        margin-left: 272px;
+    }
+</style>
+
+<form class="form-group" method="POST">
+    <br />
+    <h1>Add Portfolio</h1>
+    @Html.Label("Portfolio Name")
+    <input type="text" name="PortfolioName" class="form-control" /> <br />
+    <label>Experience Descripton</label>
+    <input type="text" name="PortfolioPlatform" class="form-control" />
+    <label>Experience URL</label>
+    <input type="text" name="PortfolioImageUrl" class="form-control" />
+    <br />
+    <button type="submit" class="btn btn-outline-success">Save</button>
+</form>

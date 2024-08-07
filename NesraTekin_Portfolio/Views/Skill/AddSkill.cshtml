@@ -1,0 +1,27 @@
+﻿@using EntityLayer.Concrete
+
+
+@{
+    ViewData["Title"] = "AddSkill";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    form {
+        width: 1200px;
+        margin-left: 272px;
+    }
+</style>
+
+
+
+<form class="form-group" method="POST">
+    <br />
+    <h1>Add Skill</h1>
+    @Html.Label("Skill Name")
+    <input type="text" name="SkillTitle" class="form-control" /> <br />
+    <label>Value</label>
+    <input type="text" name="SkillValue" class="form-control" />
+    <br />
+    <button type="submit" class="btn btn-outline-success">Save</button>
+</form> 

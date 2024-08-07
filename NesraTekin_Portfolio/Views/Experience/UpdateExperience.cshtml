@@ -1,0 +1,46 @@
+﻿@using (Html.BeginForm("UpdateExperience", "Experience", FormMethod.Post))
+@model EntityLayer.Concrete.Experience
+
+@{
+    ViewData["Title"] = "UpdateExperience";
+Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    form {
+        width: 1200px;
+        margin-left: 272px;
+    }
+</style>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <p class="card-description">Update Experience</p>
+            <form class="forms-sample">
+                <div class="form-group">
+                    <h1>Update Experience</h1>
+                    <label>Experience ID</label>
+                    @Html.TextBoxFor(x => x.ExprerienceID, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Exprerience Name</label>
+                    @Html.TextBoxFor(x => x.ExprerienceName, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Exprerience Date</label>
+                    @Html.TextBoxFor(x => x.ExprerienceDate, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Exprerience Description</label>
+                    @Html.TextBoxFor(x => x.ExprerienceDescription, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Exprerience Image Url</label>
+                    @Html.TextBoxFor(x => x.ExprerienceImageUrl, new { @class = "form-control" })
+                </div>
+                <button type="submit" class="btn btn-outline-success mr-2">Save</button>
+            </form>
+        </div>
+    </div>
+</div>

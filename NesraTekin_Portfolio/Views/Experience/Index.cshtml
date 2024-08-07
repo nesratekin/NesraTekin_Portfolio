@@ -1,0 +1,54 @@
+﻿@using EntityLayer.Concrete
+@model List<Experience>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .table-responsive {
+        width: 1200px;
+        margin-left: 250px;
+    }
+</style>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header border-0">
+                    <h3 class="mb-0">Experience Table</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Company</th>
+                                <th scope="col">Start Date</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Update</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.ExprerienceID</td>
+                                    <td>@item.ExprerienceName</td>
+                                    <td>@item.ExprerienceDate</td>
+                                    <td>@item.ExprerienceDescription</td>
+
+                                    <td><a href="/Experience/UpdateExperience" class="btn btn-outline-info btn-sm">Update</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <div class="card-footer">
+                        <a href="/Experience/AddExperience" class="btn btn-outline-primary">Add New Experience</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

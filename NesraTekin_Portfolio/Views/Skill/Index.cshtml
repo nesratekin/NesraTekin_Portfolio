@@ -1,0 +1,62 @@
+﻿@using EntityLayer.Concrete
+@model List<Skill>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .table-responsive {
+        width: 1200px;
+        margin-left: 250px;
+    }
+</style>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header border-0">
+                    <h3 class="mb-0">Skill List Table</h3>
+                </div>
+                <!-- Light table -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Skill Name</th>
+                                <th scope="col">Value</th>
+                                <th scope="col">Delete</th>
+                                <th scope="col">Update</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.SkillID</td>
+                                    <td>@item.SkillTitle</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="mr-2">@item.SkillValue %</span>
+                                            <div class="progress flex-grow-1">
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: @item.SkillValue%;" aria-valuenow="@item.SkillValue" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><a href="/Skill/DeleteSkill/@item.SkillID" class="btn btn-outline-danger btn-sm">Delete</a></td>
+                                    <td><a href="/Skill/UpdateSkill" class="btn btn-outline-info btn-sm">Update</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <a href="/Skill/AddSkill" class="btn btn-primary">Add New Skill</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@using (Html.BeginForm("UpdatePortfolio", "Portfolio", FormMethod.Post))
+    @model EntityLayer.Concrete.Portfolio
+
+@{
+    ViewData["Title"] = "UpdatePortfolio";
+Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    form {
+        width: 1200px;
+        margin-left: 272px;
+    }
+</style>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <p class="card-description">Update Portfolio</p>
+            <form class="forms-sample">
+                <div class="form-group">
+                    <h1>Update Portfolio</h1>
+                    <label>Portfolio ID</label>
+                    @Html.TextBoxFor(x => x.PortfolioID, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Portfolio Name</label>
+                    @Html.TextBoxFor(x => x.PortfolioName, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Portfolio Platform</label>
+                    @Html.TextBoxFor(x => x.PortfolioPlatform, new { @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <label>Portfolio Project Url</label>
+                    @Html.TextBoxFor(x => x.PortfolioProjectUrl, new { @class = "form-control" })
+                </div>
+
+                <button type="submit" class="btn btn-outline-success mr-2">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
