@@ -1,0 +1,35 @@
+@model List<Certificate>
+<section class="section px-3 px-lg-4 pt-5" id="certificates" aria-labelledby="certificates-title">
+    <div class="container-narrow">
+        <div class="text-center mb-5">
+            <h2 id="certificates-title" class="marker marker-center">Certificates</h2>
+        </div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-lg-4 d-flex">
+                    <article class="card mb-3 w-100 certificate-card" data-aos="fade-up" data-aos-delay="100">
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img class="card-img-top" src="@item.ImageUrl" alt="@item.Name certificate" loading="lazy" decoding="async" />
+                        }
+                        <div class="card-body px-3 py-2">
+                            <h3 class="h6 fw-bolder mb-1">@item.Name</h3>
+                            <div class="text-small">@item.Issuer</div>
+                            @if (!string.IsNullOrWhiteSpace(item.IssueDate))
+                            {
+                                <div class="text-muted text-small"><small>@item.IssueDate</small></div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(item.CredentialUrl))
+                            {
+                                <a class="text-small fw-bolder d-inline-block mt-2" href="@item.CredentialUrl" target="_blank" rel="noopener noreferrer">
+                                    Show credential <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                </a>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

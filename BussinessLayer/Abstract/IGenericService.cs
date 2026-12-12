@@ -1,18 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq.Expressions;
 
 namespace BusinessLayer.Abstract
 {
-    public interface IGenericService<T>
+    public interface IGenericService<T> where T : class
     {
         void TAdd(T t);
         void TDelete(T t);
         void TUpdate(T t);
         List<T> TGetList();
         T TGetByID(int id);
-        List<T> TGetListbyFilter();
+        List<T> TGetListbyFilter(Expression<Func<T, bool>> filter);
+        T TGetFirst();
+        int TCount(Expression<Func<T, bool>> filter = null);
     }
 }

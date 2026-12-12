@@ -1,25 +1,160 @@
-﻿<!DOCTYPE html>
+﻿@inject ISiteContextProvider SiteContextProvider
+@{
+    var site = SiteContextProvider.Get();
+    var settings = site.Settings;
+    var baseUrl = Context.Request.GetSiteBaseUrl(site);
+    var isHome = Context.Request.Path == "/" || Context.Request.Path.Equals("/Default", StringComparison.OrdinalIgnoreCase);
+    var anchorPrefix = isHome ? string.Empty : "/";
+
+    var pageTitle = ViewData["Title"] as string;
+    var title = string.IsNullOrWhiteSpace(pageTitle) ? settings.SiteTitle : $"{pageTitle} | {site.OwnerName}";
+    var description = ViewData["Description"] as string ?? settings.MetaDescription;
+    var canonical = baseUrl + (isHome ? "/" : Context.Request.Path.Value);
+    var ogImage = Context.Request.ToAbsoluteUrl(site, string.IsNullOrWhiteSpace(settings.OgImageUrl) ? site.ProfileImageUrl : settings.OgImageUrl);
+    var noIndex = ViewData["NoIndex"] is true;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
-</head>
-<body>
-    <header>
-        
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    @if (!string.IsNullOrWhiteSpace(description))
+    {
+        <meta name="description" content="@description" />
+    }
+    @if (!string.IsNullOrWhiteSpace(settings.MetaKeywords))
+    {
+        <meta name="keywords" content="@settings.MetaKeywords" />
+    }
+    <meta name="author" content="@site.OwnerName" />
+    @if (noIndex)
+    {
+        <meta name="robots" content="noindex, follow" />
+    }
+    else
+    {
+        <link rel="canonical" href="@canonical" />
+    }
+    @if (!string.IsNullOrWhiteSpace(settings.GoogleSiteVerification))
+    {
+        <meta name="google-site-verification" content="@settings.GoogleSiteVerification" />
+    }
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- Open Graph / sosyal medya paylaşımı -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@site.OwnerName" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:url" content="@canonical" />
+    @if (!string.IsNullOrWhiteSpace(description))
+    {
+        <meta property="og:description" content="@description" />
+    }
+    @if (!string.IsNullOrWhiteSpace(ogImage))
+    {
+        <meta property="og:image" content="@ogImage" />
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8f9fa" />
+
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700;800&display=swap" />
+    <link rel="stylesheet" href="~/Template/css/font-awesome/css/all.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Template/css/bootstrap-icons/bootstrap-icons.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Template/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Template/css/aos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Template/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <noscript><link rel="stylesheet" href="~/css/noscript.css" /></noscript>
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body id="top">
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <header class="bg-light site-header">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light" id="header-nav" aria-label="Main navigation">
+            <div class="container">
+                <a class="link-dark navbar-brand site-title mb-0" href="/">Welcome to My World! <i class="bi bi-stars" aria-hidden="true"></i></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto me-2">
+                        <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#about">About</a></li>
+                        @if (site.Has(SiteSections.Services))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#services">Services</a></li>
+                        }
+                        @if (site.Has(SiteSections.Skills))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#skills">Skills</a></li>
+                        }
+                        @if (site.Has(SiteSections.Portfolio))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#portfolio">Portfolio</a></li>
+                        }
+                        @if (site.Has(SiteSections.Experience))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#experience">Experience</a></li>
+                        }
+                        @if (site.Has(SiteSections.Education) || site.Has(SiteSections.Certificates))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#@(site.Has(SiteSections.Education) ? "education" : "certificates")">Education</a></li>
+                        }
+                        <li class="nav-item"><a class="nav-link" href="@(anchorPrefix)#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 0 Q 25 10, 50 0 T 100 0 V 10 H 0 Z" fill="#f8f9fa" />
+        </svg>
+    </header>
+
+    <main id="content" class="page-content" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="pt-4 pb-4 text-center bg-light">
+        <div class="container">
+            <div class="my-3">
+                <div class="h4">@site.OwnerName</div>
+                @if (!string.IsNullOrWhiteSpace(settings.FooterText))
+                {
+                    <p>@settings.FooterText</p>
+                }
+                @if (site.SocialLinks.Count > 0)
+                {
+                    <div class="social-nav">
+                        <nav aria-label="Social media">
+                            <ul class="nav justify-content-center">
+                                @foreach (var link in site.SocialLinks)
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="@link.SocialMediaUrl" target="_blank" rel="noopener noreferrer me" title="@link.SocialMediaName">
+                                            <i class="@link.SocialMediaIcon" aria-hidden="true"></i><span class="visually-hidden">@link.SocialMediaName</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            </div>
+            <div class="text-small text-secondary">
+                <div class="mb-1">&copy; @DateTime.UtcNow.Year @site.OwnerName. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="scrolltop"><a class="btn btn-secondary" href="#top" aria-label="Back to top"><span class="icon"><i class="fas fa-angle-up fa-x" aria-hidden="true"></i></span></a></div>
+
+    <script src="~/Template/scripts/imagesloaded.pkgd.min.js" asp-append-version="true" defer></script>
+    <script src="~/Template/scripts/masonry.pkgd.min.js" asp-append-version="true" defer></script>
+    <script src="~/Template/scripts/BigPicture.min.js" asp-append-version="true" defer></script>
+    <script src="~/Template/scripts/bootstrap.bundle.min.js" asp-append-version="true" defer></script>
+    <script src="~/Template/scripts/aos.min.js" asp-append-version="true" defer></script>
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

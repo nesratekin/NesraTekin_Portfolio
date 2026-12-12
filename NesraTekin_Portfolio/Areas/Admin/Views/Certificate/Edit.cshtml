@@ -1,0 +1,42 @@
+﻿@model Certificate
+@{
+    var isNew = ViewData["IsNew"] is true;
+    ViewData["Title"] = isNew ? "Yeni Sertifika" : "Sertifikayı Düzenle";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">@ViewData["Title"]</h2>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.CertificateID)" enctype="multipart/form-data">
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Issuer"></label>
+                    <input asp-for="Issuer" class="form-control" placeholder="ör. Microsoft, Coursera, BTK Akademi" />
+                    <span asp-validation-for="Issuer" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="IssueDate"></label>
+                    <input asp-for="IssueDate" class="form-control" placeholder="ör. March 2024" />
+                    <span asp-validation-for="IssueDate" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="CredentialUrl"></label>
+                    <input asp-for="CredentialUrl" class="form-control" placeholder="https://..." />
+                    <span asp-validation-for="CredentialUrl" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="DisplayOrder"></label>
+                    <input asp-for="DisplayOrder" class="form-control" min="0" max="9999" />
+                    <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                </div>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(Certificate.ImageUrl), CurrentUrl = Model.ImageUrl, Label = "Sertifika görseli (isteğe bağlı)" })
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

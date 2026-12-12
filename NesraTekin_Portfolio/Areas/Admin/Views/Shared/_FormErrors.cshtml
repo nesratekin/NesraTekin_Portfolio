@@ -1,0 +1,7 @@
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="mdi mdi-alert-circle mr-1" aria-hidden="true"></i> Kayıt yapılamadı. Lütfen işaretli alanları kontrol edin.
+        <div asp-validation-summary="ModelOnly" class="mt-2 mb-0"></div>
+    </div>
+}

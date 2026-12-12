@@ -1,0 +1,8 @@
+@* Kaydet / Vazgeç butonları. ViewData["CancelUrl"] verilmezse listeye döner. *@
+@{
+    var cancelUrl = ViewData["CancelUrl"] as string ?? Url.Action("Index");
+}
+<div class="mt-4">
+    <button type="submit" class="btn btn-success mr-2"><i class="mdi mdi-content-save mr-1" aria-hidden="true"></i>Kaydet</button>
+    <a href="@cancelUrl" class="btn btn-dark">Vazgeç</a>
+</div>

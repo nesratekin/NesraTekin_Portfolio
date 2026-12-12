@@ -1,53 +1,69 @@
 ﻿using DataAccessLayer.Abstract;
 using DataAccessLayer.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repository
 {
+    /// <summary>
+    /// EF Core tabanlı genel repository. Context DI ile (istek başına bir tane) verilir;
+    /// tüm sorgular parametreli üretildiği için SQL Injection'a karşı güvenlidir.
+    /// </summary>
     public class GenericRepository<T> : IGenericDal<T> where T : class
     {
-        public void Delete(T t)
+        protected readonly Context Context;
+
+        public GenericRepository(Context context)
         {
-            using var c = new Context();
-            c.Remove(t);
-            c.SaveChanges();
+            Context = context;
         }
 
-        public List<T> GetbyFilter(Expression<Func<T, bool>> filter)
-        {
-            using var c = new Context();
-            return c.Set<T>().Where(filter).ToList();
-        }
-
-        public T GetByID(int id)
-        {
-            using var c = new Context();
-            return c.Set<T>().Find(id);
-        }
-
-        public List<T> GetList()
-        {
-            using var c = new Context();
-            return c.Set<T>().ToList();
-        }
+        protected DbSet<T> Set => Context.Set<T>();
 
         public void Insert(T t)
         {
-            using var c = new Context();
-            c.Add(t);
-            c.SaveChanges();
+            Set.Add(t);
+            Context.SaveChanges();
+        }
+
+        public void Delete(T t)
+        {
+            Set.Remove(t);
+            Context.SaveChanges();
         }
 
         public void Update(T t)
         {
-            using var c = new Context();
-            c.Update(t);
-            c.SaveChanges();
+            Set.Update(t);
+            Context.SaveChanges();
+        }
+
+        public List<T> GetList() => Ordered(Set.AsNoTracking()).ToList();
+
+        public T GetByID(int id) => Set.Find(id);
+
+        public List<T> GetListByFilter(Expression<Func<T, bool>> filter) =>
+            Ordered(Set.AsNoTracking().Where(filter)).ToList();
+
+        public T GetFirst() => Ordered(Set.AsNoTracking()).FirstOrDefault();
+
+        public int Count(Expression<Func<T, bool>> filter = null) =>
+            filter == null ? Set.Count() : Set.Count(filter);
+
+        /// <summary>DisplayOrder kolonu olan tabloları önce ona, sonra birincil anahtara göre sıralar.</summary>
+        protected IQueryable<T> Ordered(IQueryable<T> query)
+        {
+            var entityType = Context.Model.FindEntityType(typeof(T));
+            var keyName = entityType.FindPrimaryKey().Properties[0].Name;
+
+            if (entityType.FindProperty("DisplayOrder") != null)
+            {
+                return query
+                    .OrderBy(e => EF.Property<int>(e, "DisplayOrder"))
+                    .ThenBy(e => EF.Property<int>(e, keyName));
+            }
+
+            return query.OrderBy(e => EF.Property<int>(e, keyName));
         }
     }
 }

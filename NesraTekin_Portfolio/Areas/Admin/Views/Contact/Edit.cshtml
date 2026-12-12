@@ -1,0 +1,42 @@
+@model Contact
+@{
+    ViewData["Title"] = "İletişim Bilgileri";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">İletişim Bölümü Bilgileri</h2>
+        <p class="text-muted small">Sitedeki iletişim formunun yanında gösterilir. Boş bırakılan alanlar gösterilmez.</p>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="Index">
+            <div class="form-group">
+                <label asp-for="ContactTitle"></label>
+                <input asp-for="ContactTitle" class="form-control" />
+                <span asp-validation-for="ContactTitle" class="text-danger small"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ContactDescription"></label>
+                <textarea asp-for="ContactDescription" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ContactDescription" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="form-group col-md-4">
+                    <label asp-for="ContactMail"></label>
+                    <input asp-for="ContactMail" class="form-control" />
+                    <span asp-validation-for="ContactMail" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="ContactPhone"></label>
+                    <input asp-for="ContactPhone" class="form-control" placeholder="+90 5xx xxx xx xx" />
+                    <span asp-validation-for="ContactPhone" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="ContactLocation"></label>
+                    <input asp-for="ContactLocation" class="form-control" placeholder="ör. Istanbul, Türkiye" />
+                    <span asp-validation-for="ContactLocation" class="text-danger small"></span>
+                </div>
+            </div>
+            @{ ViewData["CancelUrl"] = Url.Action("Index", "Dashboard"); }
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

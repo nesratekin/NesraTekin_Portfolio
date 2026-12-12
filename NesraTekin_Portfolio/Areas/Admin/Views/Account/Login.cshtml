@@ -1,0 +1,31 @@
+@model LoginViewModel
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Giriş";
+}
+<h1 class="card-title text-left mb-3">Admin Girişi</h1>
+<form method="post" asp-action="Login" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2" role="alert"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control p_input" autocomplete="username" autofocus />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" class="form-control p_input" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+    <div class="form-group d-flex align-items-center justify-content-between">
+        <div class="form-check">
+            <label class="form-check-label">
+                <input asp-for="RememberMe" class="form-check-input" /> Beni hatırla
+            </label>
+        </div>
+    </div>
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary btn-block enter-btn">Giriş Yap</button>
+    </div>
+    <p class="text-muted small mt-4 mb-0">Şifrenizi unuttuysanız README.md → "Admin şifresini sıfırlama" adımlarını izleyin.</p>
+</form>

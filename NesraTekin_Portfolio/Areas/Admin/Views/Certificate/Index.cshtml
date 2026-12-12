@@ -1,0 +1,39 @@
+@model List<Certificate>
+@{
+    ViewData["Title"] = "Sertifikalar";
+}
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+            <h2 class="card-title mb-2">Sertifikalar</h2>
+            <a asp-action="Create" class="btn btn-primary mb-2"><i class="mdi mdi-plus" aria-hidden="true"></i> Yeni Sertifika</a>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted mb-0">Henüz sertifika eklenmemiş. Bu bölüm sitede gizli kalır.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th scope="col">Sıra</th><th scope="col">Görsel</th><th scope="col">Sertifika</th><th scope="col">Kurum</th><th scope="col">Tarih</th><th scope="col" class="text-right">İşlemler</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.DisplayOrder</td>
+                                <td>@if (!string.IsNullOrWhiteSpace(item.ImageUrl)) { <img src="@item.ImageUrl" alt="" class="list-thumb" /> }</td>
+                                <td>@item.Name</td>
+                                <td>@item.Issuer</td>
+                                <td>@item.IssueDate</td>
+                                <td><partial name="_ListActions" model="item.CertificateID" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

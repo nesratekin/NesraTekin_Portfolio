@@ -1,0 +1,33 @@
+@model List<Education>
+<section class="section px-3 px-lg-4 pt-5" id="education" aria-labelledby="education-title">
+    <div class="container-narrow">
+        <div class="text-center mb-5">
+            <h2 id="education-title" class="marker marker-center">Education</h2>
+        </div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 d-flex">
+                    <article class="card mb-3 w-100" data-aos="fade-left" data-aos-delay="100">
+                        <div class="card-header px-3 py-2">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h3 class="h5 mb-1">@item.Degree</h3>
+                                    <div class="fw-bolder text-small">@item.School</div>
+                                    <div class="text-muted text-small"><small>@item.Period</small></div>
+                                </div>
+                                <i class="fas fa-graduation-cap fa-2x text-primary" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(item.Description))
+                        {
+                            <div class="card-body px-3 py-2">
+                                <p class="mb-0 preserve-lines">@item.Description</p>
+                            </div>
+                        }
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

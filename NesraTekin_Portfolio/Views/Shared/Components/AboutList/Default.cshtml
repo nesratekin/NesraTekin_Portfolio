@@ -1,52 +1,47 @@
-﻿@using EntityLayer.Concrete
-@model List<About>
-
-
-    @foreach(var item in Model)
-         {
-
-    
-<div class="section pt-4 px-3 px-lg-4" id="about">
+@model AboutViewModel
+@{
+    var about = Model.About;
+    var image = string.IsNullOrWhiteSpace(about.AboutImageUrl) ? "/Template/images/nesra.jpeg" : about.AboutImageUrl;
+    var details = new List<(string Label, string Value, string Href)>
+    {
+        ("Age", about.AboutAge, null),
+        ("Email", about.AboutMail, string.IsNullOrWhiteSpace(about.AboutMail) ? null : "mailto:" + about.AboutMail),
+        ("Phone", about.AboutPhone, string.IsNullOrWhiteSpace(about.AboutPhone) ? null : "tel:" + new string(about.AboutPhone.Where(c => char.IsDigit(c) || c == '+').ToArray())),
+        ("Address", about.AboutAddress, null)
+    };
+}
+<section class="section pt-4 px-3 px-lg-4" id="about" aria-labelledby="about-title">
     <div class="container-narrow">
         <div class="row">
             <div class="col-md-6">
-                <h2 class="h4 my-2">@item.AboutTitle</h2>
-                <p>@item.AboutDescription</p>
-                <div class="row mt-3">
-                    <div class="col-sm-2">
-                        <div class="pb-1">Age:</div>
-                    </div>
-                    <div class="col-sm-10">
-                        <div class="pb-1 fw-bolder">@item.AboutAge</div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="pb-1">Email:</div>
-                    </div>
-                    <div class="col-sm-10">
-                        <div class="pb-1 fw-bolder">@item.AboutMail</div>
-                    </div>               
-                    <div class="col-sm-2">
-                        <div class="pb-1">Phone:</div>
-                    </div>
-                    <div class="col-sm-10">
-                        <div class="pb-1 fw-bolder">@item.AboutPhone</div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="pb-1">Address:</div>
-                    </div>
-                    <div class="col-sm-10">
-                        <div class="pb-1 fw-bolder">@item.AboutAddress</div>
-                    </div>
-                   @*  <div class="col-sm-2">
-                        <div class="pb-1">Staus:</div>
-                    </div>
-                    <div class="col-sm-10">
-                        <div class="pb-1 fw-bolder">Available</div>
-                    </div> *@
-                </div>
+                <h2 id="about-title" class="h4 my-2">@about.AboutTitle</h2>
+                <p class="about-text">@about.AboutDescription</p>
+                <dl class="row mt-3 mb-0">
+                    @foreach (var item in details.Where(d => !string.IsNullOrWhiteSpace(d.Value)))
+                    {
+                        <dt class="col-sm-3 pb-1 fw-normal">@item.Label:</dt>
+                        <dd class="col-sm-9 pb-1 fw-bolder mb-0">
+                            @if (item.Href != null)
+                            {
+                                <a class="link-dark text-decoration-none" href="@item.Href">@item.Value</a>
+                            }
+                            else
+                            {
+                                @item.Value
+                            }
+                        </dd>
+                    }
+                </dl>
+                @if (Model.HasCv)
+                {
+                    <a class="btn btn-primary shadow-sm mt-3 hover-effect" href="/cv" download>
+                        <i class="fas fa-download me-1" aria-hidden="true"></i> Download CV
+                    </a>
+                }
             </div>
-            <div class="col-md-5 offset-md-1" data-aos="fade-left" data-aos-delay="100"><img class="avatar img-fluid mt-2" src="~/template/images/nesra.jpeg" width="400" height="400" alt="Walter Patterson" /></div>
+            <div class="col-md-5 offset-md-1" data-aos="fade-left" data-aos-delay="100">
+                <img class="avatar img-fluid mt-2" src="@image" width="400" height="400" alt="Profile photo" loading="lazy" decoding="async" />
+            </div>
         </div>
     </div>
-</div>
-        }
+</section>

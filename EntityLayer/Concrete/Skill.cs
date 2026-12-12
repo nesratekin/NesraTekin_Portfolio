@@ -1,17 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace EntityLayer.Concrete
 {
-  public  class Skill
+    /// <summary>Teknik yetkinlik veya yetenek.</summary>
+    public class Skill
     {
         [Key]
         public int SkillID { get; set; }
+
+        [Display(Name = "Yetenek")]
+        [Required(ErrorMessage = "Yetenek adı zorunludur.")]
+        [StringLength(100)]
         public string SkillTitle { get; set; }
-        public string SkillValue { get; set; }
+
+        [Display(Name = "Seviye (%)")]
+        [Range(0, 100, ErrorMessage = "Seviye 0 ile 100 arasında olmalıdır.")]
+        public int SkillValue { get; set; }
+
+        [Display(Name = "Kategori")]
+        [StringLength(100)]
+        public string SkillCategory { get; set; }
+
+        [Display(Name = "Sıra")]
+        [Range(0, 9999)]
+        public int DisplayOrder { get; set; }
     }
 }

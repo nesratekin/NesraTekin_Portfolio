@@ -1,66 +1,153 @@
-﻿
+/* =========================================================================
+   Site'ye özel ek stiller. Şablonun (Template/css/main.css) üzerine yüklenir;
+   mevcut tasarımın karakteri korunur, yalnızca düzeltme ve eklemeler yapılır.
+   ========================================================================= */
 
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
-}
-
-
-a {
-  color: #0366d6;
-}
-
-.btn-primary {
+/* Erişilebilirlik: klavye ile "içeriğe atla" bağlantısı */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  padding: .5rem 1rem;
+  background: #212529;
   color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  border-radius: .25rem;
+  text-decoration: none;
+  transition: top .15s ease-in-out;
 }
-
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+.skip-link:focus {
+  top: 1rem;
   color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
 }
 
-html {
-  font-size: 14px;
+/* Belirgin klavye odağı */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, .5);
+  outline-offset: 2px;
 }
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
+
+/* Header içindeki dalga SVG'si için konumlandırma bağlamı */
+.site-header {
+  position: relative;
+}
+
+#content:focus {
+  outline: none;
+}
+
+/* Hero görseli: büyük ekranlarda taşmasın */
+.hero-image {
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+.section-intro {
+  max-width: 600px;
+}
+
+/* Profil fotoğrafı: farklı oranlardaki yüklemelerde bozulmasın */
+img.avatar {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.about-text,
+.preserve-lines {
+  white-space: pre-line;
+}
+
+/* Portfolyo kartları */
+.portfolio-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.portfolio-item figcaption .portfolio-description {
+  font-weight: 400;
+  margin-top: .25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.portfolio-links {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: .35rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.portfolio-links a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+.portfolio-item:focus-within figcaption {
+  transform: translate3d(0, 0, 0);
+}
+/* Dokunmatik cihazlarda hover olmadığı için açıklama hep görünür */
+@media (hover: none) {
+  .portfolio-item figcaption {
+    position: static;
+    transform: none;
   }
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+.timeline-logo {
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-left: .75rem;
 }
 
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+.certificate-card .card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-
-html {
-  position: relative;
-  min-height: 100%;
+.testimonial-photo {
+  object-fit: cover;
 }
 
-body {
-  margin-bottom: 60px;
+/* İletişim formu */
+.contact-message {
+  resize: vertical;
+  min-height: 120px;
 }
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px; 
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Hata sayfaları */
+.error-page {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hareket azaltma tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  .wave-bg {
+    animation: none;
+    -webkit-animation: none;
+  }
+  .hover-effect,
+  .portfolio-item figcaption {
+    transition: none;
+  }
 }

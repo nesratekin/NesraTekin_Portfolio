@@ -1,28 +1,62 @@
-﻿@using EntityLayer.Concrete
 @model List<Portfolio>
-
-
-<div class="section px-2 px-lg-4 pt-5" id="portfolio">
+<section class="section px-2 px-lg-4 pt-5" id="portfolio" aria-labelledby="portfolio-title">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="marker marker-center">Portfolio </h2>
+            <h2 id="portfolio-title" class="marker marker-center">Portfolio</h2>
         </div>
-        <div class="grid bp-gallery pb-3" data-aos="zoom-in-up" data-aos-delay="100">
-            <div class="grid-sizer"></div>        
-            @foreach(var item in Model)
+        <div class="grid pb-3" data-aos="zoom-in-up" data-aos-delay="100">
+            <div class="grid-sizer"></div>
+            @foreach (var item in Model)
             {
-            <div class="grid-item">
-                <a href="https://dribbble.com">
+                var firstImage = item.Images.FirstOrDefault();
+                var cover = !string.IsNullOrWhiteSpace(item.PortfolioImageUrl)
+                    ? item.PortfolioImageUrl
+                    : firstImage?.ImageUrl ?? "/Template/images/portfolio/1-small.png";
+                // Kapak ek görsellerden geldiyse o görselin kendi açıklaması korunur.
+                var coverCaption = firstImage != null && cover == firstImage.ImageUrl && !string.IsNullOrWhiteSpace(firstImage.Caption)
+                    ? firstImage.Caption
+                    : item.PortfolioName;
+
+                // Galeri: kapak + ek görseller. Açıklamalar JS tarafında HTML olarak değil, metin olarak işlenir.
+                var gallery = new List<object> { new { src = cover, caption = coverCaption } };
+                gallery.AddRange(item.Images
+                    .Where(i => i.ImageUrl != cover)
+                    .Select(i => new { src = i.ImageUrl, caption = string.IsNullOrWhiteSpace(i.Caption) ? item.PortfolioName : i.Caption }));
+                var galleryJson = System.Text.Json.JsonSerializer.Serialize(gallery);
+
+                <div class="grid-item">
                     <figure class="portfolio-item">
-                        <img src=@item.PortfolioImageUrl data-bp=@item.PortfolioImageUrl />
+                        <button type="button" class="portfolio-open" data-gallery="@galleryJson" aria-label="View images of @item.PortfolioName">
+                            <img src="@cover" alt="@item.PortfolioName" loading="lazy" decoding="async" />
+                        </button>
                         <figcaption>
-                            <h4 class="h5 mb-0">@item.PortfolioName</h4>
-                            <div>@item.PortfolioProjectUrl</div>
+                            <h3 class="h5 mb-0">@item.PortfolioName</h3>
+                            @if (!string.IsNullOrWhiteSpace(item.PortfolioPlatform))
+                            {
+                                <p>@item.PortfolioPlatform</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(item.PortfolioDescription))
+                            {
+                                <p class="portfolio-description">@item.PortfolioDescription</p>
+                            }
+                            <div class="portfolio-links">
+                                @if (!string.IsNullOrWhiteSpace(item.PortfolioProjectUrl))
+                                {
+                                    <a href="@item.PortfolioProjectUrl" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live</a>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.PortfolioSourceUrl))
+                                {
+                                    <a href="@item.PortfolioSourceUrl" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                                }
+                                @if (gallery.Count > 1)
+                                {
+                                    <span class="text-muted"><i class="far fa-images" aria-hidden="true"></i> @gallery.Count</span>
+                                }
+                            </div>
                         </figcaption>
                     </figure>
-                </a>
-            </div>
-            }           
+                </div>
+            }
         </div>
     </div>
-</div>
+</section>

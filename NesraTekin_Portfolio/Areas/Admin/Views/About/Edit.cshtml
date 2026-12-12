@@ -1,0 +1,49 @@
+@model About
+@{
+    ViewData["Title"] = "Hakkımda / Kişisel Bilgiler";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Hakkımda ve Kişisel Bilgiler</h2>
+        <p class="text-muted small">Boş bırakılan bilgiler (yaş, telefon, adres) sitede gösterilmez.</p>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="Index" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="AboutTitle"></label>
+                <input asp-for="AboutTitle" class="form-control" />
+                <span asp-validation-for="AboutTitle" class="text-danger small"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AboutDescription"></label>
+                <textarea asp-for="AboutDescription" class="form-control" rows="8"></textarea>
+                <small class="form-text text-muted">Paragraflar arasında boş satır bırakabilirsiniz; satır sonları sitede korunur.</small>
+                <span asp-validation-for="AboutDescription" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="AboutMail"></label>
+                    <input asp-for="AboutMail" class="form-control" />
+                    <span asp-validation-for="AboutMail" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="AboutPhone"></label>
+                    <input asp-for="AboutPhone" class="form-control" placeholder="+90 5xx xxx xx xx" />
+                    <span asp-validation-for="AboutPhone" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="AboutAddress"></label>
+                    <input asp-for="AboutAddress" class="form-control" placeholder="ör. Istanbul, Türkiye" />
+                    <span asp-validation-for="AboutAddress" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="AboutAge"></label>
+                    <input asp-for="AboutAge" class="form-control" />
+                    <span asp-validation-for="AboutAge" class="text-danger small"></span>
+                </div>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(About.AboutImageUrl), CurrentUrl = Model.AboutImageUrl, Label = "Profil fotoğrafı", Hint = "Kare (1:1) bir fotoğraf önerilir." })
+            @{ ViewData["CancelUrl"] = Url.Action("Index", "Dashboard"); }
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

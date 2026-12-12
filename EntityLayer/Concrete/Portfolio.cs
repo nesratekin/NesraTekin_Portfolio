@@ -1,28 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace EntityLayer.Concrete
 {
-  public  class Portfolio
+    /// <summary>Portfolyodaki proje.</summary>
+    public class Portfolio
     {
         [Key]
         public int PortfolioID { get; set; }
-        public string PortfolioName { get; set; }
-        public string PortfolioImageUrl { get; set; }
-        public string PortfolioProjectUrl { get; set; }
-        public string PortfolioImageUrl2 { get; set; }
-        public string PortfolioPlatform { get; set; }
-        public string PortfolioPrice { get; set; }
-        public bool PortfolioStatus { get; set; }
-        public string PortfolioImage1 { get; set; }
-        public string PortfolioImage2 { get; set; }
-        public string PortfolioImage3 { get; set; }
-        public string PortfolioImage4 { get; set; }
-        public int PortfolioValue { get; set; }
 
+        [Display(Name = "Proje adı")]
+        [Required(ErrorMessage = "Proje adı zorunludur.")]
+        [StringLength(150)]
+        public string PortfolioName { get; set; }
+
+        [Display(Name = "Teknolojiler / platform")]
+        [StringLength(250)]
+        public string PortfolioPlatform { get; set; }
+
+        [Display(Name = "Açıklama")]
+        [StringLength(4000)]
+        public string PortfolioDescription { get; set; }
+
+        [Display(Name = "Kapak görseli")]
+        [StringLength(500)]
+        public string PortfolioImageUrl { get; set; }
+
+        [Display(Name = "Canlı proje linki")]
+        [Url(ErrorMessage = "Geçerli bir URL girin (https://...).")]
+        [StringLength(500)]
+        public string PortfolioProjectUrl { get; set; }
+
+        [Display(Name = "Kaynak kod linki (GitHub)")]
+        [Url(ErrorMessage = "Geçerli bir URL girin (https://...).")]
+        [StringLength(500)]
+        public string PortfolioSourceUrl { get; set; }
+
+        [Display(Name = "Sitede göster")]
+        public bool PortfolioStatus { get; set; } = true;
+
+        [Display(Name = "Sıra")]
+        [Range(0, 9999)]
+        public int DisplayOrder { get; set; }
+
+        public List<PortfolioImage> Images { get; set; } = new();
     }
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@(ViewData["Title"] ?? "Giriş") | Admin Paneli</title>
+    <link rel="stylesheet" href="~/AdminTemplate/assets/vendors/mdi/css/materialdesignicons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdminTemplate/assets/vendors/css/vendor.bundle.base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdminTemplate/assets/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/admin/admin.css" asp-append-version="true" />
+    <link rel="shortcut icon" href="~/AdminTemplate/assets/images/favicon.png" />
+</head>
+<body>
+    <div class="container-scroller">
+        <div class="container-fluid page-body-wrapper full-page-wrapper">
+            <div class="row w-100 m-0">
+                <div class="content-wrapper full-page-wrapper d-flex align-items-center auth login-bg">
+                    <div class="card col-lg-4 col-md-6 mx-auto">
+                        <div class="card-body px-4 px-sm-5 py-5">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/AdminTemplate/assets/vendors/js/vendor.bundle.base.js" asp-append-version="true"></script>
+</body>
+</html>

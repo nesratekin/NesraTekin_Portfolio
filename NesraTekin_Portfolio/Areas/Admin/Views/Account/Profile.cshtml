@@ -1,0 +1,40 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Hesabım";
+}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Hesap Bilgileri</h2>
+                @if (Model.LastLoginAt.HasValue)
+                {
+                    <p class="text-muted small">Son giriş: @TimeDisplay.Format(Model.LastLoginAt.Value)</p>
+                }
+                <partial name="_FormErrors" />
+                <form method="post" asp-action="Profile">
+                    <div class="form-group">
+                        <label asp-for="FullName"></label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="username" />
+                        <small class="form-text text-muted">Giriş yaparken bu e-posta adresini kullanırsınız.</small>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CurrentPassword"></label>
+                        <input asp-for="CurrentPassword" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="CurrentPassword" class="text-danger small"></span>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-success mr-2"><i class="mdi mdi-content-save mr-1" aria-hidden="true"></i>Kaydet</button>
+                        <a asp-action="ChangePassword" class="btn btn-outline-info">Şifre değiştir</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

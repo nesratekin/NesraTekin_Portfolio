@@ -1,39 +1,76 @@
-﻿@using EntityLayer.Concrete
-@model List<Contact>
-
-   
-    <div class="section px-2 px-lg-4 pb-4 pt-5 mb-5" id="contact">
-        <div class="container-narrow">
-            <div class="text-center mb-5">
-                <h2 class="marker marker-center">Contact Me</h2>
+@model ContactSectionViewModel
+@{
+    var info = Model.Info;
+    var status = TempData["ContactStatus"] as string;
+    var statusMessage = TempData["ContactMessage"] as string;
+}
+<section class="section px-2 px-lg-4 pb-4 pt-5 mb-5" id="contact" aria-labelledby="contact-title">
+    <div class="container-narrow">
+        <div class="text-center mb-5">
+            <h2 id="contact-title" class="marker marker-center">Contact Me</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="bg-light my-2 p-3 pt-2">
+                    <form id="contact-form" action="/contact" method="post" asp-antiforgery="true" novalidate>
+                        <div class="form-group my-2">
+                            <label asp-for="ContactForm.Name" class="form-label fw-bolder"></label>
+                            <input asp-for="ContactForm.Name" class="form-control" autocomplete="name" required maxlength="100" />
+                        </div>
+                        <div class="form-group my-2">
+                            <label asp-for="ContactForm.Email" class="form-label fw-bolder"></label>
+                            <input asp-for="ContactForm.Email" type="email" class="form-control" autocomplete="email" required maxlength="150" />
+                        </div>
+                        <div class="form-group my-2">
+                            <label asp-for="ContactForm.Subject" class="form-label fw-bolder"></label>
+                            <input asp-for="ContactForm.Subject" class="form-control" maxlength="150" />
+                        </div>
+                        <div class="form-group my-2">
+                            <label asp-for="ContactForm.Message" class="form-label fw-bolder"></label>
+                            <textarea asp-for="ContactForm.Message" class="form-control contact-message" rows="5" required minlength="10" maxlength="4000"></textarea>
+                        </div>
+                        <!-- Honeypot: gerçek kullanıcılar görmez -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="ContactForm_Website">Website</label>
+                            <input id="ContactForm_Website" name="ContactForm.Website" type="text" tabindex="-1" autocomplete="off" />
+                        </div>
+                        <button class="btn btn-primary mt-2" type="submit">
+                            <span class="btn-label">Send</span>
+                            <span class="spinner-border spinner-border-sm ms-1 d-none" role="status" aria-hidden="true"></span>
+                        </button>
+                        <div id="contact-status" class="mt-3 @(status == null ? "d-none" : "") alert @(status == "success" ? "alert-success" : "alert-danger")" role="status" aria-live="polite">@statusMessage</div>
+                    </form>
+                </div>
             </div>
-
-            @foreach (var item in Model)
+            @if (info != null)
             {
                 <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
                     <div class="mt-3 px-1">
-                        <div class="h5">@item.ContactTitle</div>
-                        <p>@item.ContactDescription</p>
+                        <h3 class="h5">@info.ContactTitle</h3>
+                        @if (!string.IsNullOrWhiteSpace(info.ContactDescription))
+                        {
+                            <p>@info.ContactDescription</p>
+                        }
                     </div>
-                    <div class="mt-3 px-1">
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="pb-1">Email:</div>
-                            </div>
-                            <div class="col-sm-10">
-                                <div class="pb-1 fw-bolder">@item.ContactMail</div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="pb-1">Phones:</div>
-                            </div>
-                            <div class="col-sm-10">
-                                <div class="pb-1 fw-bolder">+90 @item.ContactPhone</div>
-                            </div>
-                        </div>
-                    </div>
+                    <dl class="mt-3 px-1 row">
+                        @if (!string.IsNullOrWhiteSpace(info.ContactMail))
+                        {
+                            <dt class="col-sm-3 pb-1 fw-normal">Email:</dt>
+                            <dd class="col-sm-9 pb-1 fw-bolder mb-0"><a class="link-dark text-decoration-none" href="mailto:@info.ContactMail">@info.ContactMail</a></dd>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(info.ContactPhone))
+                        {
+                            <dt class="col-sm-3 pb-1 fw-normal">Phone:</dt>
+                            <dd class="col-sm-9 pb-1 fw-bolder mb-0"><a class="link-dark text-decoration-none" href="tel:@(new string(info.ContactPhone.Where(c => char.IsDigit(c) || c == '+').ToArray()))">@info.ContactPhone</a></dd>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(info.ContactLocation))
+                        {
+                            <dt class="col-sm-3 pb-1 fw-normal">Location:</dt>
+                            <dd class="col-sm-9 pb-1 fw-bolder mb-0">@info.ContactLocation</dd>
+                        }
+                    </dl>
                 </div>
             }
         </div>
     </div>
+</section>

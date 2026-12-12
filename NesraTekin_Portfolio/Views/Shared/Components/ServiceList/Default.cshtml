@@ -1,22 +1,30 @@
-﻿@using EntityLayer.Concrete
-@model List<Service>
-
-<div class="section px-3 px-lg-4 pt-5" id="services">
+@model ServiceSectionViewModel
+<section class="section px-3 px-lg-4 pt-5" id="services" aria-labelledby="services-title">
     <div class="container-narrow">
         <div class="text-center mb-5">
-            <h2 class="marker marker-center">Services</h2>
+            <h2 id="services-title" class="marker marker-center">Services</h2>
         </div>
-        <div class="text-center">
-            <p class="mx-auto mb-3" style="max-width:600px"> I offer services fit for any website or app. I can quickly maximize timely deliverables for real-time schemas. </p>
-        </div>
-        <div class="row py-3">
-            @foreach (var item in Model)
+        @if (!string.IsNullOrWhiteSpace(Model.Intro))
+        {
+            <div class="text-center">
+                <p class="mx-auto mb-3 section-intro">@Model.Intro</p>
+            </div>
+        }
+        <div class="row py-3 justify-content-center">
+            @foreach (var item in Model.Services)
             {
-                <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="100">
-                    <img class="mb-2" src=@item.ServiceImageUrl width="96" height="96" alt="web design" />
-                    <div class="h5">@item.ServiceTitle</div>
+                <div class="col-6 col-md-3 text-center mb-3" data-aos="fade-up" data-aos-delay="100">
+                    @if (!string.IsNullOrWhiteSpace(item.ServiceImageUrl))
+                    {
+                        <img class="mb-2" src="@item.ServiceImageUrl" width="96" height="96" alt="" loading="lazy" decoding="async" />
+                    }
+                    <h3 class="h5">@item.ServiceTitle</h3>
+                    @if (!string.IsNullOrWhiteSpace(item.ServiceDescription))
+                    {
+                        <p class="text-small text-muted">@item.ServiceDescription</p>
+                    }
                 </div>
             }
         </div>
     </div>
-</div>
+</section>

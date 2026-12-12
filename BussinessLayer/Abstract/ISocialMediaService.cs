@@ -1,13 +1,10 @@
-﻿using EntityLayer.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using EntityLayer.Concrete;
 
 namespace BusinessLayer.Abstract
 {
-   public interface ISocialMediaService:IGenericService<SocialMedia>
+    public interface ISocialMediaService : IGenericService<SocialMedia>
     {
+        /// <summary>Sitede gösterilmesi işaretlenmiş bağlantılar, sıralı.</summary>
+        List<SocialMedia> TGetActive();
     }
 }

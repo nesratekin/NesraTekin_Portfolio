@@ -1,0 +1,43 @@
+﻿@model Experience
+@{
+    var isNew = ViewData["IsNew"] is true;
+    ViewData["Title"] = isNew ? "Yeni Deneyim" : "Deneyimi Düzenle";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">@ViewData["Title"]</h2>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.ExperienceID)" enctype="multipart/form-data">
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="ExperienceTitle"></label>
+                    <input asp-for="ExperienceTitle" class="form-control" placeholder="ör. Full Stack Developer" />
+                    <span asp-validation-for="ExperienceTitle" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="ExperienceCompany"></label>
+                    <input asp-for="ExperienceCompany" class="form-control" />
+                    <span asp-validation-for="ExperienceCompany" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="ExperienceDate"></label>
+                    <input asp-for="ExperienceDate" class="form-control" placeholder="ör. Jan 2023 - Present" />
+                    <span asp-validation-for="ExperienceDate" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="DisplayOrder"></label>
+                    <input asp-for="DisplayOrder" class="form-control" min="0" max="9999" />
+                    <small class="form-text text-muted">Küçük sayı önce gösterilir.</small>
+                    <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="ExperienceDescription"></label>
+                <textarea asp-for="ExperienceDescription" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="ExperienceDescription" class="text-danger small"></span>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(Experience.ExperienceImageUrl), CurrentUrl = Model.ExperienceImageUrl, Label = "Şirket logosu / ikon (isteğe bağlı)" })
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

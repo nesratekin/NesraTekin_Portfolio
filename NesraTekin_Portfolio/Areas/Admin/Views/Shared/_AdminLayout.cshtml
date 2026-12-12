@@ -1,0 +1,178 @@
+@using BusinessLayer.Abstract
+@inject IMessageService MessageService
+@inject ISiteContextProvider SiteContextProvider
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var site = SiteContextProvider.Get();
+    var unread = MessageService.TGetUnreadCount();
+    var avatar = string.IsNullOrWhiteSpace(site.ProfileImageUrl) ? Url.Content("~/AdminTemplate/assets/images/faces/me.jpeg") : site.ProfileImageUrl;
+
+    var menu = new (string Group, (string Controller, string Title, string Icon)[] Items)[]
+    {
+        ("Genel", new[] { ("Dashboard", "Kontrol Paneli", "mdi-speedometer") }),
+        ("Site İçeriği", new[]
+        {
+            ("Feature", "Karşılama Alanı", "mdi-home-variant"),
+            ("About", "Hakkımda / Kişisel", "mdi-account-card-details"),
+            ("Experience", "İş Deneyimleri", "mdi-briefcase"),
+            ("Education", "Eğitim", "mdi-school"),
+            ("Skill", "Yetenekler", "mdi-chart-bar"),
+            ("Certificate", "Sertifikalar", "mdi-certificate"),
+            ("Service", "Hizmetler", "mdi-cube-outline"),
+            ("Portfolio", "Projeler", "mdi-folder-multiple-image"),
+            ("Testimonial", "Referanslar", "mdi-comment-quote")
+        }),
+        ("İletişim", new[]
+        {
+            ("Message", "Mesajlar", "mdi-email"),
+            ("Contact", "İletişim Bilgileri", "mdi-contact-mail"),
+            ("SocialMedia", "Sosyal Medya", "mdi-share-variant")
+        }),
+        ("Ayarlar", new[]
+        {
+            ("Settings", "Site, SEO ve CV", "mdi-settings"),
+            ("Account", "Hesabım", "mdi-account-key")
+        })
+    };
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@(ViewData["Title"] ?? "Yönetim") | Admin Paneli</title>
+    <link rel="stylesheet" href="~/AdminTemplate/assets/vendors/mdi/css/materialdesignicons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdminTemplate/assets/vendors/css/vendor.bundle.base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdminTemplate/assets/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/admin/admin.css" asp-append-version="true" />
+    <link rel="shortcut icon" href="~/AdminTemplate/assets/images/favicon.png" />
+</head>
+<body>
+    <div class="container-scroller">
+        <nav class="sidebar sidebar-offcanvas" id="sidebar" aria-label="Yönetim menüsü">
+            <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+                <a class="sidebar-brand brand-logo" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><img src="~/AdminTemplate/assets/images/faces/Purple%20Gradient%20Abstract%20Technology%20Linkedin%20Banner.png" alt="Admin paneli" /></a>
+                <a class="sidebar-brand brand-logo-mini" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><img src="~/AdminTemplate/assets/images/logo-mini.svg" alt="Admin paneli" /></a>
+            </div>
+            <ul class="nav">
+                <li class="nav-item profile">
+                    <div class="profile-desc">
+                        <div class="profile-pic">
+                            <div class="count-indicator">
+                                <img class="img-xs rounded-circle admin-avatar" src="@avatar" alt="" />
+                                <span class="count bg-success"></span>
+                            </div>
+                            <div class="profile-name">
+                                <h5 class="mb-0 font-weight-normal">@site.OwnerName</h5>
+                                <span>Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                @foreach (var group in menu)
+                {
+                    <li class="nav-item nav-category"><span class="nav-link">@group.Group</span></li>
+                    @foreach (var item in group.Items)
+                    {
+                        var isActive = string.Equals(controller, item.Controller, StringComparison.OrdinalIgnoreCase);
+                        <li class="nav-item menu-items @(isActive ? "active" : "")">
+                            <a class="nav-link" asp-area="Admin" asp-controller="@item.Controller" asp-action="@(item.Controller == "Account" ? "Profile" : "Index")" aria-current="@(isActive ? "page" : null)">
+                                <span class="menu-icon"><i class="mdi @item.Icon" aria-hidden="true"></i></span>
+                                <span class="menu-title">@item.Title</span>
+                                @if (item.Controller == "Message" && unread > 0)
+                                {
+                                    <span class="badge badge-pill badge-danger ml-auto">@unread</span>
+                                }
+                            </a>
+                        </li>
+                    }
+                }
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/" target="_blank" rel="noopener">
+                        <span class="menu-icon"><i class="mdi mdi-open-in-new" aria-hidden="true"></i></span>
+                        <span class="menu-title">Siteyi Görüntüle</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="navbar p-0 fixed-top d-flex flex-row">
+                <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+                    <a class="navbar-brand brand-logo-mini" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><img src="~/AdminTemplate/assets/images/logo-mini.svg" alt="Admin paneli" /></a>
+                </div>
+                <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+                    <button class="navbar-toggler align-self-center" type="button" data-toggle="minimize" aria-label="Menüyü daralt">
+                        <span class="mdi mdi-menu"></span>
+                    </button>
+                    <h1 class="h5 mb-0 align-self-center ml-2 d-none d-sm-block admin-page-title">@ViewData["Title"]</h1>
+                    <ul class="navbar-nav navbar-nav-right">
+                        <li class="nav-item d-none d-lg-block">
+                            <a class="nav-link btn btn-success create-new-button" href="/" target="_blank" rel="noopener">Siteyi Görüntüle</a>
+                        </li>
+                        <li class="nav-item border-left">
+                            <a class="nav-link count-indicator" asp-area="Admin" asp-controller="Message" asp-action="Index" title="Mesajlar" aria-label="Mesajlar (@unread okunmamış)">
+                                <i class="mdi mdi-email" aria-hidden="true"></i>
+                                @if (unread > 0)
+                                {
+                                    <span class="count bg-danger"></span>
+                                }
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" id="profileDropdown" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <div class="navbar-profile">
+                                    <img class="img-xs rounded-circle admin-avatar" src="@avatar" alt="" />
+                                    <p class="mb-0 d-none d-sm-block navbar-profile-name">@User.Identity?.Name</p>
+                                    <i class="mdi mdi-menu-down d-none d-sm-block" aria-hidden="true"></i>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+                                <a class="dropdown-item preview-item" asp-area="Admin" asp-controller="Account" asp-action="Profile">
+                                    <div class="preview-thumbnail"><div class="preview-icon bg-dark rounded-circle"><i class="mdi mdi-account text-success"></i></div></div>
+                                    <div class="preview-item-content"><p class="preview-subject mb-1">Profil</p></div>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item preview-item" asp-area="Admin" asp-controller="Account" asp-action="ChangePassword">
+                                    <div class="preview-thumbnail"><div class="preview-icon bg-dark rounded-circle"><i class="mdi mdi-lock-reset text-info"></i></div></div>
+                                    <div class="preview-item-content"><p class="preview-subject mb-1">Şifre Değiştir</p></div>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <form method="post" asp-area="Admin" asp-controller="Account" asp-action="Logout" class="m-0">
+                                    <button type="submit" class="dropdown-item preview-item w-100">
+                                        <div class="preview-thumbnail"><div class="preview-icon bg-dark rounded-circle"><i class="mdi mdi-logout text-danger"></i></div></div>
+                                        <div class="preview-item-content"><p class="preview-subject mb-1">Çıkış Yap</p></div>
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas" aria-label="Menüyü aç">
+                        <span class="mdi mdi-format-line-spacing"></span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <partial name="_Alerts" />
+                    @RenderBody()
+                </div>
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted d-block text-center text-sm-left">&copy; @DateTime.UtcNow.Year @site.OwnerName &middot; Portfolyo Yönetim Paneli</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/AdminTemplate/assets/vendors/js/vendor.bundle.base.js" asp-append-version="true"></script>
+    <script src="~/AdminTemplate/assets/js/off-canvas.js" asp-append-version="true"></script>
+    <script src="~/AdminTemplate/assets/js/hoverable-collapse.js" asp-append-version="true"></script>
+    <script src="~/AdminTemplate/assets/js/misc.js" asp-append-version="true"></script>
+    <script src="~/admin/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -361,3 +361,15 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ---- NesraTekin Portfolio: çalışma zamanı verileri ve gizli ayarlar ----
+# Yüklenen dosyalar (profil fotoğrafı, proje görselleri, CV) ve loglar kaynak koda girmez.
+**/App_Data/
+**/Logs/
+# Gerçek production ayarları asla commit edilmez (örnek dosya: appsettings.Production.example.json)
+**/appsettings.Production.json
+**/appsettings.Staging.json
+*.env
+.env.*
+# Yedek dosyaları
+*.bak

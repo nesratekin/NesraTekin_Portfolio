@@ -1,0 +1,42 @@
+@model Testimonial
+@{
+    var isNew = ViewData["IsNew"] is true;
+    ViewData["Title"] = isNew ? "Yeni Referans" : "Referansı Düzenle";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">@ViewData["Title"]</h2>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.TestimonialID)" enctype="multipart/form-data">
+            <div class="row">
+                <div class="form-group col-md-4">
+                    <label asp-for="TestimonialClientName"></label>
+                    <input asp-for="TestimonialClientName" class="form-control" />
+                    <span asp-validation-for="TestimonialClientName" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="TestimonialTitle"></label>
+                    <input asp-for="TestimonialTitle" class="form-control" placeholder="ör. Project Manager" />
+                    <span asp-validation-for="TestimonialTitle" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="TestimonialCompany"></label>
+                    <input asp-for="TestimonialCompany" class="form-control" />
+                    <span asp-validation-for="TestimonialCompany" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="TestimonialComment"></label>
+                <textarea asp-for="TestimonialComment" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="TestimonialComment" class="text-danger small"></span>
+            </div>
+            <div class="form-group col-md-3 px-0">
+                <label asp-for="DisplayOrder"></label>
+                <input asp-for="DisplayOrder" class="form-control" min="0" max="9999" />
+                <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(Testimonial.TestimonialImageUrl), CurrentUrl = Model.TestimonialImageUrl, Label = "Kişinin fotoğrafı (isteğe bağlı)" })
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

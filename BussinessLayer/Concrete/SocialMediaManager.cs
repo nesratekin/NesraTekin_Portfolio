@@ -1,51 +1,15 @@
-﻿using BusinessLayer.Abstract;
+using BusinessLayer.Abstract;
 using DataAccessLayer.Abstract;
 using EntityLayer.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer.Concrete
 {
-    public class SocialMediaManager:ISocialMediaService
+    public class SocialMediaManager : GenericManager<SocialMedia>, ISocialMediaService
     {
-        ISocialMediaDal _socialMediaDal;
-
-        public SocialMediaManager(ISocialMediaDal socialMediaDal)
+        public SocialMediaManager(ISocialMediaDal socialMediaDal) : base(socialMediaDal)
         {
-            _socialMediaDal = socialMediaDal;
         }
 
-        public void TAdd(SocialMedia t)
-        {
-            _socialMediaDal.Insert(t);
-        }
-
-        public void TDelete(SocialMedia t)
-        {
-            _socialMediaDal.Delete(t);
-        }
-
-        public SocialMedia TGetByID(int id)
-        {
-            return _socialMediaDal.GetByID(id);
-        }
-
-        public List<SocialMedia> TGetList()
-        {
-          return  _socialMediaDal.GetList();
-        }
-
-        public List<SocialMedia> TGetListbyFilter()
-        {
-            throw new NotImplementedException();
-        }
-
-        public void TUpdate(SocialMedia t)
-        {
-            _socialMediaDal.Update(t);
-        }
+        public List<SocialMedia> TGetActive() => TGetListbyFilter(x => x.SocialMediaStatus);
     }
 }

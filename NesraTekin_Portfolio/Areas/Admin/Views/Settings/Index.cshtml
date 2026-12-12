@@ -1,0 +1,119 @@
+﻿@model SiteSetting
+@{
+    ViewData["Title"] = "Site, SEO ve CV Ayarları";
+    var hasCv = !string.IsNullOrWhiteSpace(Model.CvFileUrl);
+}
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">CV</h2>
+        @if (hasCv)
+        {
+            <p class="mb-2">
+                <i class="mdi mdi-file-pdf text-danger" aria-hidden="true"></i>
+                Yüklü CV: <a href="/cv" target="_blank" rel="noopener">/cv</a>
+                <small class="text-muted">(son güncelleme: @TimeDisplay.Format(Model.CvUpdatedAt))</small>
+            </p>
+        }
+        else
+        {
+            <p class="text-muted">Henüz CV yüklenmedi. Yüklediğinizde sitedeki "Hakkımda" bölümünde "Download CV" butonu görünür.</p>
+        }
+        <div class="d-flex flex-wrap align-items-end">
+            <form method="post" asp-action="UploadCv" enctype="multipart/form-data" class="mr-3 mb-2">
+                <label for="cvFile" class="d-block">@(hasCv ? "CV'yi güncelle" : "CV yükle") (yalnızca PDF, en fazla 10 MB)</label>
+                <div class="d-flex">
+                    <input type="file" id="cvFile" name="cvFile" class="form-control-file mr-2" accept=".pdf,application/pdf" required />
+                    <button type="submit" class="btn btn-primary btn-sm"><i class="mdi mdi-upload" aria-hidden="true"></i> Yükle</button>
+                </div>
+            </form>
+            @if (hasCv)
+            {
+                <form method="post" asp-action="DeleteCv" class="mb-2" data-confirm="CV'yi kaldırmak istediğinize emin misiniz?">
+                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="mdi mdi-delete" aria-hidden="true"></i> CV'yi kaldır</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Genel Ayarlar ve SEO</h2>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="Index" enctype="multipart/form-data">
+            <h3 class="h6 text-primary mt-2">Arama motoru (SEO)</h3>
+            <div class="form-group">
+                <label asp-for="SiteTitle"></label>
+                <input asp-for="SiteTitle" class="form-control" maxlength="70" />
+                <small class="form-text text-muted">Tarayıcı sekmesinde ve Google sonuçlarında görünen başlık (en fazla 70 karakter önerilir).</small>
+                <span asp-validation-for="SiteTitle" class="text-danger small"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MetaDescription"></label>
+                <textarea asp-for="MetaDescription" class="form-control" rows="2" maxlength="170"></textarea>
+                <small class="form-text text-muted">Google sonuçlarındaki açıklama (150-160 karakter ideal).</small>
+                <span asp-validation-for="MetaDescription" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="MetaKeywords"></label>
+                    <input asp-for="MetaKeywords" class="form-control" />
+                    <span asp-validation-for="MetaKeywords" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="JobTitle"></label>
+                    <input asp-for="JobTitle" class="form-control" />
+                    <span asp-validation-for="JobTitle" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="SiteUrl"></label>
+                    <input asp-for="SiteUrl" class="form-control" placeholder="https://www.alanadiniz.com" />
+                    <small class="form-text text-muted">Domain aldıktan sonra doldurun. Boşken adresler otomatik olarak isteğin geldiği adresten üretilir (canonical, sitemap.xml, robots.txt, Open Graph).</small>
+                    <span asp-validation-for="SiteUrl" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="GoogleSiteVerification"></label>
+                    <input asp-for="GoogleSiteVerification" class="form-control" />
+                    <small class="form-text text-muted">Google Search Console → HTML etiketi yöntemi → content="..." içindeki değer.</small>
+                    <span asp-validation-for="GoogleSiteVerification" class="text-danger small"></span>
+                </div>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel
+            {
+                PropertyName = nameof(SiteSetting.OgImageUrl),
+                CurrentUrl = Model.OgImageUrl,
+                Label = "Sosyal medya paylaşım görseli (Open Graph)",
+                FileInputName = "ogImageFile",
+                RemoveInputName = "removeOgImage",
+                Hint = "1200×630 piksel önerilir. Boşsa profil fotoğrafı kullanılır."
+            })
+
+            <h3 class="h6 text-primary mt-4">Site metinleri</h3>
+            <div class="form-group">
+                <label asp-for="ServicesIntro"></label>
+                <textarea asp-for="ServicesIntro" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="ServicesIntro" class="text-danger small"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SkillsIntro"></label>
+                <textarea asp-for="SkillsIntro" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="SkillsIntro" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="FooterText"></label>
+                    <input asp-for="FooterText" class="form-control" />
+                    <span asp-validation-for="FooterText" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="CvDownloadName"></label>
+                    <input asp-for="CvDownloadName" class="form-control" placeholder="Nesra_Tekin_CV.pdf" />
+                    <small class="form-text text-muted">Ziyaretçinin indirdiği dosyanın adı.</small>
+                    <span asp-validation-for="CvDownloadName" class="text-danger small"></span>
+                </div>
+            </div>
+            @{ ViewData["CancelUrl"] = Url.Action("Index", "Dashboard"); }
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

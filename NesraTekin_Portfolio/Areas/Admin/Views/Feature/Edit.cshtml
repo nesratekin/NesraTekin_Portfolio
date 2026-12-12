@@ -1,0 +1,33 @@
+@model Feature
+@{
+    ViewData["Title"] = "Karşılama Alanı";
+}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Ana Sayfa Karşılama Alanı</h2>
+        <p class="text-muted small">Sitenin en üstünde görünen bölüm. "Ad Soyad" alanı sayfa altında, SEO ve sosyal medya paylaşımlarında da kullanılır.</p>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="Index" enctype="multipart/form-data">
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="FeatureName"></label>
+                    <input asp-for="FeatureName" class="form-control" />
+                    <span asp-validation-for="FeatureName" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="FeatureHeader"></label>
+                    <input asp-for="FeatureHeader" class="form-control" placeholder="ör. I'm Nesra Tekin" />
+                    <span asp-validation-for="FeatureHeader" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="FeatureTitle"></label>
+                <input asp-for="FeatureTitle" class="form-control" placeholder="ör. Web Developer & Mobile Application Developer" />
+                <span asp-validation-for="FeatureTitle" class="text-danger small"></span>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(Feature.FeatureImageUrl), CurrentUrl = Model.FeatureImageUrl, Label = "Karşılama görseli", Hint = "Arka planı şeffaf PNG önerilir." })
+            @{ ViewData["CancelUrl"] = Url.Action("Index", "Dashboard"); }
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@model ImageInputModel
+@{
+    var inputId = Model.PropertyName;
+    var fileId = Model.FileInputName + "_" + Model.PropertyName;
+}
+<fieldset class="form-group image-input border rounded p-3">
+    <legend class="w-auto px-2 mb-0 small text-muted">@Model.Label</legend>
+    <div class="d-flex flex-wrap align-items-start">
+        <div class="image-preview mr-3 mb-2">
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentUrl))
+            {
+                <img src="@Model.CurrentUrl" alt="Mevcut görsel" data-preview-for="@fileId" />
+            }
+            else
+            {
+                <img src="data:," alt="" class="d-none" data-preview-for="@fileId" />
+                <span class="text-muted small no-image">Görsel yok</span>
+            }
+        </div>
+        <div class="flex-grow-1">
+            <label for="@fileId" class="mb-1">Bilgisayardan yükle</label>
+            <input type="file" id="@fileId" name="@Model.FileInputName" class="form-control-file mb-2" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" data-image-preview="@fileId" />
+            <small class="form-text text-muted mb-2">JPG, PNG, WEBP veya GIF &middot; en fazla 5 MB. @Model.Hint</small>
+
+            <label for="@inputId" class="mb-1">veya görsel adresi</label>
+            <input type="text" id="@inputId" name="@Model.PropertyName" value="@Model.CurrentUrl" class="form-control" maxlength="500" placeholder="/uploads/... veya https://..." />
+            <span class="text-danger small d-block mt-1">@Html.ValidationMessage(Model.PropertyName)</span>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentUrl))
+            {
+                <div class="form-check mt-2">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="form-check-input" name="@Model.RemoveInputName" value="true" /> Görseli kaldır
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+</fieldset>

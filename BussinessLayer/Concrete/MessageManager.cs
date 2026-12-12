@@ -1,51 +1,52 @@
-﻿using BusinessLayer.Abstract;
+using BusinessLayer.Abstract;
 using DataAccessLayer.Abstract;
 using EntityLayer.Concrete;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer.Concrete
 {
-    public class MessageManager : IMessageService
+    public class MessageManager : GenericManager<Message>, IMessageService
     {
-        IMessageDal _messageDal;
+        private readonly IMessageDal _messageDal;
 
-        public MessageManager(IMessageDal messageDal)
+        public MessageManager(IMessageDal messageDal) : base(messageDal)
         {
             _messageDal = messageDal;
         }
 
-        public void TAdd(Message t)
+        /// <summary>Yeni mesaj: alanlar temizlenir, tarih sunucuda (UTC) atanır, okunmamış olarak kaydedilir.</summary>
+        public override void TAdd(Message t)
         {
-            _messageDal.Insert(t);
+            ArgumentNullException.ThrowIfNull(t);
+
+            t.MessageID = 0;
+            t.Name = t.Name?.Trim();
+            t.Mail = t.Mail?.Trim();
+            t.Subject = string.IsNullOrWhiteSpace(t.Subject) ? null : t.Subject.Trim();
+            t.Content = t.Content?.Trim();
+            t.Date = DateTime.UtcNow;
+            t.IsRead = false;
+
+            base.TAdd(t);
         }
 
-        public void TDelete(Message t)
-        {
-            _messageDal.Delete(t);
-        }
+        public List<Message> TGetNewestFirst(int? take = null) => _messageDal.GetNewestFirst(take);
 
-        public List<Message> TGetList()
-        {
-            return _messageDal.GetList();
-        }
+        public int TGetUnreadCount() => _messageDal.Count(x => !x.IsRead);
 
-        public Message TGetByID(int id)
-        {
-            return _messageDal.GetByID(id);
-        }
+        public void TMarkAsRead(int id) => SetReadState(id, true);
 
-        public void TUpdate(Message t)
-        {
-            throw new NotImplementedException();
-        }
+        public void TMarkAsUnread(int id) => SetReadState(id, false);
 
-        public List<Message> TGetListbyFilter()
+        private void SetReadState(int id, bool isRead)
         {
-            throw new NotImplementedException();
+            var message = _messageDal.GetByID(id);
+            if (message == null || message.IsRead == isRead)
+            {
+                return;
+            }
+
+            message.IsRead = isRead;
+            _messageDal.Update(message);
         }
     }
 }

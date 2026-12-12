@@ -1,0 +1,8 @@
+@model int
+@* Liste satırı için Düzenle + Sil (POST + CSRF + onay) butonları *@
+<div class="d-flex justify-content-end flex-nowrap">
+    <a asp-action="Edit" asp-route-id="@Model" class="btn btn-outline-info btn-sm mr-2"><i class="mdi mdi-pencil" aria-hidden="true"></i> Düzenle</a>
+    <form method="post" asp-action="Delete" asp-route-id="@Model" class="d-inline" data-confirm="Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.">
+        <button type="submit" class="btn btn-outline-danger btn-sm"><i class="mdi mdi-delete" aria-hidden="true"></i> Sil</button>
+    </form>
+</div>

@@ -1,0 +1,109 @@
+@model Portfolio
+@{
+    var isNew = ViewData["IsNew"] is true;
+    ViewData["Title"] = isNew ? "Yeni Proje" : "Projeyi Düzenle";
+    var images = ViewData["Images"] as List<PortfolioImage> ?? new List<PortfolioImage>();
+}
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">@ViewData["Title"]</h2>
+        <partial name="_FormErrors" />
+        <form method="post" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.PortfolioID)" enctype="multipart/form-data">
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="PortfolioName"></label>
+                    <input asp-for="PortfolioName" class="form-control" />
+                    <span asp-validation-for="PortfolioName" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="PortfolioPlatform"></label>
+                    <input asp-for="PortfolioPlatform" class="form-control" placeholder="ör. ASP.NET Core, SQL Server, Bootstrap" />
+                    <span asp-validation-for="PortfolioPlatform" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="PortfolioDescription"></label>
+                <textarea asp-for="PortfolioDescription" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="PortfolioDescription" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label asp-for="PortfolioProjectUrl"></label>
+                    <input asp-for="PortfolioProjectUrl" class="form-control" placeholder="https://..." />
+                    <span asp-validation-for="PortfolioProjectUrl" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="PortfolioSourceUrl"></label>
+                    <input asp-for="PortfolioSourceUrl" class="form-control" placeholder="https://github.com/..." />
+                    <span asp-validation-for="PortfolioSourceUrl" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-3">
+                    <label asp-for="DisplayOrder"></label>
+                    <input asp-for="DisplayOrder" class="form-control" min="0" max="9999" />
+                    <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                </div>
+                <div class="form-group col-md-3 d-flex align-items-center">
+                    <div class="form-check mt-4">
+                        <label class="form-check-label">
+                            <input asp-for="PortfolioStatus" class="form-check-input" /> Sitede göster
+                        </label>
+                    </div>
+                </div>
+            </div>
+            @await Html.PartialAsync("_ImageInput", new ImageInputModel { PropertyName = nameof(Portfolio.PortfolioImageUrl), CurrentUrl = Model.PortfolioImageUrl, Label = "Kapak görseli" })
+            <partial name="_FormActions" />
+        </form>
+    </div>
+</div>
+
+@if (!isNew)
+{
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title">Ek Proje Görselleri</h2>
+            <p class="text-muted small">Ziyaretçi projeye tıkladığında kapak görseliyle birlikte bu görseller galeri olarak açılır.</p>
+
+            @if (images.Count > 0)
+            {
+                <div class="row">
+                    @foreach (var image in images)
+                    {
+                        <div class="col-6 col-md-4 col-lg-3 mb-3">
+                            <div class="gallery-thumb">
+                                <img src="@image.ImageUrl" alt="@image.Caption" />
+                                <div class="small mt-1 text-muted">#@image.DisplayOrder @image.Caption</div>
+                                <form method="post" asp-action="DeleteImage" asp-route-imageId="@image.PortfolioImageID" data-confirm="Bu görseli silmek istediğinize emin misiniz?">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm mt-1"><i class="mdi mdi-delete" aria-hidden="true"></i> Sil</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">Henüz ek görsel yok.</p>
+            }
+
+            <form method="post" asp-action="AddImage" asp-route-id="@Model.PortfolioID" enctype="multipart/form-data" class="border rounded p-3">
+                <div class="row align-items-end">
+                    <div class="form-group col-md-4">
+                        <label for="newImageFile">Görsel</label>
+                        <input type="file" id="newImageFile" name="file" class="form-control-file" required accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="newImageCaption">Açıklama (isteğe bağlı)</label>
+                        <input type="text" id="newImageCaption" name="caption" class="form-control" maxlength="250" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label for="newImageOrder">Sıra</label>
+                        <input type="number" id="newImageOrder" name="displayOrder" class="form-control" value="@(images.Count + 1)" min="0" max="9999" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <button type="submit" class="btn btn-primary w-100"><i class="mdi mdi-upload" aria-hidden="true"></i> Ekle</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}

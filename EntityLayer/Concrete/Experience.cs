@@ -1,19 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace EntityLayer.Concrete
 {
-  public  class Experience
+    /// <summary>İş deneyimi.</summary>
+    public class Experience
     {
         [Key]
-        public int ExprerienceID { get; set; }
-        public string ExprerienceName { get; set; }
-        public string ExprerienceDate { get; set; }
-        public string ExprerienceImageUrl { get; set; }
-        public string ExprerienceDescription { get; set; }
+        public int ExperienceID { get; set; }
+
+        [Display(Name = "Pozisyon")]
+        [Required(ErrorMessage = "Pozisyon zorunludur.")]
+        [StringLength(150)]
+        public string ExperienceTitle { get; set; }
+
+        [Display(Name = "Şirket")]
+        [Required(ErrorMessage = "Şirket adı zorunludur.")]
+        [StringLength(150)]
+        public string ExperienceCompany { get; set; }
+
+        [Display(Name = "Tarih aralığı")]
+        [Required(ErrorMessage = "Tarih aralığı zorunludur (ör. 2022 - Present).")]
+        [StringLength(100)]
+        public string ExperienceDate { get; set; }
+
+        [Display(Name = "Açıklama")]
+        [StringLength(2000)]
+        public string ExperienceDescription { get; set; }
+
+        [Display(Name = "Logo / ikon")]
+        [StringLength(500)]
+        public string ExperienceImageUrl { get; set; }
+
+        [Display(Name = "Sıra")]
+        [Range(0, 9999, ErrorMessage = "Sıra 0 ile 9999 arasında olmalıdır.")]
+        public int DisplayOrder { get; set; }
     }
 }

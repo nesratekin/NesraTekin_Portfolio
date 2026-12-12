@@ -1,0 +1,21 @@
+@{
+    var code = ViewData["StatusCode"] as int? ?? 500;
+    ViewData["Title"] = code == 429 ? "Too many requests" : "Something went wrong";
+    ViewData["NoIndex"] = true;
+}
+<section class="section px-3 py-5 text-center error-page">
+    <div class="container-narrow">
+        <p class="display-1 fw-bolder text-primary mb-0">@code</p>
+        @if (code == 429)
+        {
+            <h1 class="h3 mb-3">Too many requests</h1>
+            <p class="mb-4">Please wait a few minutes and try again.</p>
+        }
+        else
+        {
+            <h1 class="h3 mb-3">Something went wrong</h1>
+            <p class="mb-4">An unexpected error occurred. Please try again later.</p>
+        }
+        <a class="btn btn-primary hover-effect" href="/"><i class="fas fa-home me-1" aria-hidden="true"></i> Back to home</a>
+    </div>
+</section>
