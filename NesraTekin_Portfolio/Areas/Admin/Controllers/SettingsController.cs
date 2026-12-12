@@ -120,8 +120,7 @@ namespace NesraTekin_Portfolio.Areas.Admin.Controllers
             catch (Exception ex)
             {
                 logger.LogError(ex, "Test e-postası gönderilemedi.");
-                Error("Test e-postası gönderilemedi: " + ex.Message +
-                      " — SMTP şifresinin (uygulamaya özel şifre) doğru olduğunu kontrol edin.");
+                Error("Test e-postası gönderilemedi: " + EmailErrorExplainer.Explain(ex, options));
             }
 
             return RedirectToAction(nameof(Index));

@@ -47,6 +47,21 @@ namespace NesraTekin_Portfolio.Tests
         }
 
         [Fact]
+        public void SmtpErrors_AreExplainedInTurkish()
+        {
+            var options = new NesraTekin_Portfolio.Infrastructure.Email.EmailOptions { NotificationTo = "someone@icloud.com", Password = "x" };
+
+            var mailbox = NesraTekin_Portfolio.Infrastructure.Email.EmailErrorExplainer.Explain(
+                new MailKit.Security.AuthenticationException("550: 5.1.1 Mailbox does not exist"), options);
+            Assert.Contains("someone@icloud.com", mailbox);
+            Assert.Contains("posta kutusu bulamadı", mailbox);
+
+            var password = NesraTekin_Portfolio.Infrastructure.Email.EmailErrorExplainer.Explain(
+                new MailKit.Security.AuthenticationException("535: 5.7.8 Authentication failed"), options);
+            Assert.Contains("uygulamaya özel şifre", password);
+        }
+
+        [Fact]
         public async Task Admin_SendTestEmail_Works()
         {
             using var client = _factory.CreateAppClient();

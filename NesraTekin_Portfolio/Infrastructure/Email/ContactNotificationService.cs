@@ -87,8 +87,8 @@ namespace NesraTekin_Portfolio.Infrastructure.Email
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Mesaj #{Id} için e-posta bildirimi gönderilemedi (deneme {Attempt}/{Max}).",
-                        notification.MessageId, attempt, maxAttempts);
+                    _logger.LogError(ex, "Mesaj #{Id} için e-posta bildirimi gönderilemedi (deneme {Attempt}/{Max}): {Reason}",
+                        notification.MessageId, attempt, maxAttempts, EmailErrorExplainer.Explain(ex, _options.CurrentValue));
                     if (attempt < maxAttempts)
                     {
                         await Task.Delay(TimeSpan.FromSeconds(10 * attempt), stoppingToken);

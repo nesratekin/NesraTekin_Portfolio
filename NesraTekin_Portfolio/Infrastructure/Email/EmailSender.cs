@@ -52,6 +52,34 @@ namespace NesraTekin_Portfolio.Infrastructure.Email
         }
     }
 
+    /// <summary>Sık görülen SMTP hatalarını admin için anlaşılır Türkçe açıklamaya çevirir.</summary>
+    public static class EmailErrorExplainer
+    {
+        public static string Explain(Exception ex, EmailOptions options)
+        {
+            var text = ex.ToString();
+            if (text.Contains("5.1.1") || text.Contains("Mailbox does not exist", StringComparison.OrdinalIgnoreCase))
+            {
+                return $"SMTP sunucusu '{options.EffectiveUsername}' adında bir posta kutusu bulamadı. " +
+                       "Adresin yazımını kontrol edin; iCloud'da kullanıcı adı, iCloud Mail'in birincil @icloud.com adresi olmalıdır " +
+                       "(takma ad / alias kabul edilmez).";
+            }
+
+            if (text.Contains("535") || ex is MailKit.Security.AuthenticationException)
+            {
+                return "Kullanıcı adı veya şifre kabul edilmedi. iCloud için Apple hesap şifresi değil, " +
+                       "account.apple.com'dan oluşturulan 'uygulamaya özel şifre' kullanılmalıdır.";
+            }
+
+            if (ex is System.Net.Sockets.SocketException || ex is TimeoutException || ex is OperationCanceledException)
+            {
+                return $"{options.SmtpHost}:{options.SmtpPort} sunucusuna bağlanılamadı (ağ, güvenlik duvarı veya hosting engeli).";
+            }
+
+            return ex.Message;
+        }
+    }
+
     internal static class EmailText
     {
         /// <summary>Başlık alanları için: satır sonlarını kaldırır (header injection'a karşı) ve kısaltır.</summary>
