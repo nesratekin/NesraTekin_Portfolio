@@ -13,7 +13,7 @@ namespace DataAccessLayer.Concrete
 	{
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("server=localhost;database=DbNesraTekinPotfolio;integrated security=true");
+            optionsBuilder.UseSqlServer("Server=localhost;database=master;integrated security=true");
         }
 
         public DbSet<About> Abouts { get; set; }
