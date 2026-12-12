@@ -172,9 +172,10 @@ Yerelde panelden içerik girdiyseniz:
 
 **Uygulama içi tek seferlik aktarım:**
 
-1. Yerelde içerik tablolarından (kimlik tabloları, mesajlar ve migration geçmişi **hariç**) tek komutluk bir
-   `content-import.sql` dosyası üretin. Dosyada `GO` olmamalı; önce tabloları silip sonra `IDENTITY_INSERT` ile
-   aynı kimlik değerleriyle eklemeli.
+1. Yerelde dosyayı üretin (**PowerShell**, proje klasöründe):
+   `powershell -ExecutionPolicy Bypass -File Database\Scripts\06_Export-ContentImport.ps1 -OutFile .\content-import.sql`
+   İçerik tabloları aktarılır; kimlik tabloları, mesajlar ve migration geçmişi aktarılmaz. Tablo adlarında şema
+   yazılmaz, çünkü Plesk tabloları `dbo` yerine veritabanı kullanıcısının şemasında oluşturabilir.
 2. Sunucuda `App_Data\import\content-import.sql` olarak yükleyin. Yol `DataImport:Path` ayarıyla değiştirilebilir.
 3. Uygulamayı yeniden başlatın (ör. `web.config` dosyasını açıp kaydedin).
 4. Uygulama dosyayı açılışta **tek transaction** içinde çalıştırır:

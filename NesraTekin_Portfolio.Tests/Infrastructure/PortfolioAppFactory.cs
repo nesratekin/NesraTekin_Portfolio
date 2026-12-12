@@ -50,6 +50,7 @@ namespace NesraTekin_Portfolio.Tests.Infrastructure
             builder.UseSetting("AdminSeed:Password", AdminPassword);
             builder.UseSetting("AdminSeed:FullName", "Test Admin");
             builder.UseSetting("FileStorage:RootPath", UploadsRoot);
+            builder.UseSetting("DataProtection:KeysPath", Path.Combine(UploadsRoot, "keys"));
             builder.UseSetting("Serilog:MinimumLevel:Default", "Warning");
 
             // Testlerde tüm istekler aynı adresten geldiği için limitler yükseltilir;

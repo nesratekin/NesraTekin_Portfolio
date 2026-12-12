@@ -6,6 +6,10 @@
   bağlantısı olmayan paylaşımlı hostinglerde yerel içeriği taşımak için kullanılır. 3 test eklendi.
 - **Yayın paketi düzeltmesi:** derleme çıktısı başka klasöre yönlendirildiğinde projedeki eski `bin/` içeriği
   yayın paketine giriyordu; `bin`, `obj` ve `publish` klasörleri artık proje öğelerinden hariç.
+- **Data Protection anahtarları** `App_Data/keys` klasöründe saklanıyor (Windows'ta DPAPI ile şifreli). IIS'te
+  anahtarlar yalnızca bellekte tutulduğu için her yeniden başlatmada admin oturumları düşüyordu.
+- `Database/Scripts/06_Export-ContentImport.ps1`: içerik aktarım dosyasını üretir; tablo adlarında şema kullanmaz
+  (Plesk'te tablolar kullanıcının şemasında olabiliyor).
 
 ## 2.2.0 – 2026-12-12
 - **Proje detay penceresi:** projeye tıklanınca aynı sayfada açılan pencere (modal) gösteriliyor.

@@ -2,6 +2,7 @@ using BusinessLayer;
 using DataAccessLayer;
 using DataAccessLayer.Concrete;
 using EntityLayer.Concrete;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -87,6 +88,19 @@ builder.Services.AddControllersWithViews(options =>
     messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => $"'{value}' değeri geçerli değil.");
     messages.SetNonPropertyValueMustBeANumberAccessor(() => "Bu alan bir sayı olmalıdır.");
 });
+
+// ---------- Data Protection anahtarları ----------
+// Paylaşımlı hostingde (IIS, kullanıcı profili yok) anahtarlar varsayılan olarak yalnızca bellekte tutulur; her
+// yeniden başlatmada admin oturumları ve form doğrulama belirteçleri geçersiz olur. Anahtarlar web'den sunulmayan
+// App_Data/keys klasöründe saklanır; Windows'ta makine düzeyinde DPAPI ile şifrelenir.
+var keysPath = Path.GetFullPath(builder.Configuration["DataProtection:KeysPath"] ?? "App_Data/keys", builder.Environment.ContentRootPath);
+var dataProtection = builder.Services.AddDataProtection()
+    .SetApplicationName("NesraTekin_Portfolio")
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+if (OperatingSystem.IsWindows())
+{
+    dataProtection.ProtectKeysWithDpapi(protectToLocalMachine: true);
+}
 
 // ---------- Uygulama servisleri ----------
 builder.Services.AddMemoryCache();
