@@ -1,7 +1,10 @@
 using DataAccessLayer.Concrete;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using NesraTekin_Portfolio.Infrastructure.Email;
 
 namespace NesraTekin_Portfolio.Tests.Infrastructure
 {
@@ -21,6 +24,11 @@ namespace NesraTekin_Portfolio.Tests.Infrastructure
 
         /// <summary>Testlerde kullanılan iletişim formu limiti (10 dakikalık pencerede).</summary>
         public const int ContactPermitLimit = 10;
+
+        public const string NotificationEmail = "notify@example.test";
+
+        /// <summary>Uygulamanın gönderdiği e-postalar (gerçekte gönderilmez).</summary>
+        public FakeEmailSender EmailSender { get; } = new();
 
         private readonly string _databaseName = "NesraTekinPortfolioDb_Test_" + Guid.NewGuid().ToString("N")[..12];
 
@@ -48,6 +56,15 @@ namespace NesraTekin_Portfolio.Tests.Infrastructure
             // limitin kendisi AccountAndProtectionTests'te ayrıca doğrulanır.
             builder.UseSetting("RateLimiting:LoginPermitLimit", "1000");
             builder.UseSetting("RateLimiting:ContactPermitLimit", ContactPermitLimit.ToString());
+
+            // E-posta: gerçek SMTP yerine sahte gönderici
+            builder.UseSetting("Email:NotificationTo", NotificationEmail);
+            builder.UseSetting("Email:Password", "test-only");
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<IEmailSender>();
+                services.AddSingleton<IEmailSender>(EmailSender);
+            });
         }
 
         public AppClient CreateAppClient() =>

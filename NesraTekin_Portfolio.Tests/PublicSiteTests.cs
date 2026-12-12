@@ -15,7 +15,9 @@ namespace NesraTekin_Portfolio.Tests
             using var client = _factory.CreateAppClient();
             var html = await client.GetOkAsync("/");
 
-            Assert.Contains("<title>Nesra Tekin | Web &amp; Mobile Application Developer</title>", html);
+            Assert.Contains("<title>Nesra Tekin</title>", html);
+            Assert.Contains("<link rel=\"icon\" href=\"/favicon.ico?v=", html);
+            Assert.Contains("<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png?v=", html);
             Assert.Contains("<meta name=\"description\"", html);
             Assert.Contains("<link rel=\"canonical\" href=\"https://localhost/\"", html);
             Assert.Contains("property=\"og:image\" content=\"https://localhost/Template/images/nesra.jpeg\"", html);
@@ -86,7 +88,7 @@ namespace NesraTekin_Portfolio.Tests
         public async Task StaticAssets_AreServed()
         {
             using var client = _factory.CreateAppClient();
-            foreach (var path in new[] { "/Template/css/main.css", "/css/site.css", "/js/site.js", "/admin/admin.js", "/favicon.ico" })
+            foreach (var path in new[] { "/Template/css/main.css", "/css/site.css", "/js/site.js", "/admin/admin.js", "/favicon.ico", "/favicon-192.png", "/apple-touch-icon.png" })
             {
                 var (status, _) = await client.GetAsync(path);
                 Assert.True(status == HttpStatusCode.OK, $"{path} → {(int)status}");

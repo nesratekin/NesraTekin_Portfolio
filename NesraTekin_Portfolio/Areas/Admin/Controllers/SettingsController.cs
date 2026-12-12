@@ -2,6 +2,7 @@ using BusinessLayer.Abstract;
 using EntityLayer.Concrete;
 using Microsoft.AspNetCore.Mvc;
 using NesraTekin_Portfolio.Infrastructure;
+using NesraTekin_Portfolio.Infrastructure.Email;
 
 namespace NesraTekin_Portfolio.Areas.Admin.Controllers
 {
@@ -85,6 +86,44 @@ namespace NesraTekin_Portfolio.Areas.Admin.Controllers
 
             ContentChanged();
             Success("CV kaldırıldı.");
+            return RedirectToAction(nameof(Index));
+        }
+
+        /// <summary>E-posta ayarlarını denemek için bildirim adresine test e-postası gönderir.</summary>
+        [HttpPost]
+        [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("login")]
+        public async Task<IActionResult> SendTestEmail(
+            [FromServices] IEmailSender sender,
+            [FromServices] Microsoft.Extensions.Options.IOptionsMonitor<EmailOptions> emailOptions,
+            [FromServices] ILogger<SettingsController> logger)
+        {
+            var options = emailOptions.CurrentValue;
+            if (!options.IsConfigured)
+            {
+                Error("E-posta ayarları eksik: " + options.MissingSettingDescription());
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
+            {
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(HttpContext.RequestAborted);
+                timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds + 5));
+                await sender.SendAsync(new EmailMessage(
+                    options.NotificationTo,
+                    "[Portfolyo] Test e-postası",
+                    "Bu bir test e-postasıdır. Bu e-postayı aldıysanız, sitenizin iletişim formundan gelen yeni " +
+                    "mesajların bildirimleri de bu adrese ulaşacaktır." + Environment.NewLine + Environment.NewLine +
+                    "Gönderim zamanı: " + TimeDisplay.Format(DateTime.UtcNow) + " (Türkiye saati)"), timeout.Token);
+
+                Success($"Test e-postası {options.NotificationTo} adresine gönderildi. Gelen kutunuzu (ve gereksiz klasörünü) kontrol edin.");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Test e-postası gönderilemedi.");
+                Error("Test e-postası gönderilemedi: " + ex.Message +
+                      " — SMTP şifresinin (uygulamaya özel şifre) doğru olduğunu kontrol edin.");
+            }
+
             return RedirectToAction(nameof(Index));
         }
 

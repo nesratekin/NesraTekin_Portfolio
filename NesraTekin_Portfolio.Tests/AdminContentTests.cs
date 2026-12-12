@@ -276,7 +276,7 @@ namespace NesraTekin_Portfolio.Tests
         {
             using var client = await LoggedInClientAsync();
             var settingsHtml = await client.GetOkAsync("/Admin/Settings");
-            Assert.Contains("Nesra Tekin | Web", settingsHtml);
+            Assert.Contains("value=\"Nesra Tekin\"", settingsHtml);
 
             using (var save = await client.PostFormAsync("/Admin/Settings", "/Admin/Settings", new Dictionary<string, string>
             {
@@ -298,7 +298,7 @@ namespace NesraTekin_Portfolio.Tests
             // Geri al
             using var restore = await client.PostFormAsync("/Admin/Settings", "/Admin/Settings", new Dictionary<string, string>
             {
-                ["SiteTitle"] = "Nesra Tekin | Web & Mobile Application Developer",
+                ["SiteTitle"] = "Nesra Tekin",
                 ["SiteUrl"] = "",
                 ["CvDownloadName"] = "Nesra_Tekin_CV.pdf"
             });

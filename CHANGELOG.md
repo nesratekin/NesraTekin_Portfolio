@@ -1,5 +1,25 @@
 # Değişiklik Listesi
 
+## 2.1.0 – 2026-12-12
+- **E-posta bildirimi:** iletişim formundan gelen her yeni mesaj iCloud SMTP üzerinden
+  `nesrartekin@icloud.com` adresine bildiriliyor.
+  - Gönderim arka planda yapılır; ziyaretçi beklemez.
+  - Başarısız gönderim 3 kez denenir ve loglanır. Mesaj her durumda kaydedilir.
+  - Ziyaretçinin adresi "Yanıtla" alanına eklenir.
+  - Konu satırında satır sonu temizlenir (header injection koruması).
+  - Honeypot'a takılan spam için bildirim gönderilmez.
+  - Admin panelinde bildirim durumu ve "Test e-postası gönder" düğmesi eklendi.
+  - SMTP şifresi kodda yok: user-secrets / `Email__Password`.
+  - Yeni paket: MailKit 5.1.0.
+- **Sekme başlığı** "Nesra Tekin" oldu (migration `SiteTitleNesraTekin`; yalnızca bu alan güncellenir,
+  panelden yine değiştirilebilir).
+- **Sekme simgesi (favicon)** ana sayfadaki illüstrasyondan üretildi:
+  - `favicon.ico` (16/32/48 px)
+  - `favicon-192.png`
+  - `apple-touch-icon.png` (180 px)
+  - Önbellekteki eski simgenin yenilenmesi için dosya adlarına sürüm parametresi eklendi.
+- Testler: 71 (yeni: e-posta bildirimi, spam'de bildirim olmaması, admin test e-postası, favicon).
+
 ## 2.0.0 – 2026-12-12 · .NET 10 modernizasyonu
 
 Değişikliklerden önceki durum git'te `94c113c` ("Snapshot: state before .NET 10 modernization") commit'inde

@@ -576,7 +576,7 @@ namespace DataAccessLayer.Migrations
                             MetaKeywords = "Nesra Tekin, web developer, mobile application developer, ASP.NET Core, portfolio",
                             OgImageUrl = "/Template/images/nesra.jpeg",
                             ServicesIntro = "I build reliable, maintainable web and mobile applications, from database design to user interface.",
-                            SiteTitle = "Nesra Tekin | Web & Mobile Application Developer",
+                            SiteTitle = "Nesra Tekin",
                             SkillsIntro = "I am a quick learner and specialize in the skills required for web application development and product design.",
                             UpdatedAt = new DateTime(2026, 12, 12, 0, 0, 0, 0, DateTimeKind.Utc)
                         });

@@ -19,7 +19,7 @@ namespace DataAccessLayer.Concrete
             builder.Entity<SiteSetting>().HasData(new SiteSetting
             {
                 SiteSettingID = 1,
-                SiteTitle = "Nesra Tekin | Web & Mobile Application Developer",
+                SiteTitle = "Nesra Tekin",
                 MetaDescription = "Portfolio of Nesra Tekin, web and mobile application developer: projects, skills, experience and contact information.",
                 MetaKeywords = "Nesra Tekin, web developer, mobile application developer, ASP.NET Core, portfolio",
                 JobTitle = "Web & Mobile Application Developer",

@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using NesraTekin_Portfolio.Infrastructure;
+using NesraTekin_Portfolio.Infrastructure.Email;
 using Serilog;
 using System.Threading.RateLimiting;
 
@@ -97,6 +98,13 @@ builder.Services.AddHealthChecks().AddDbContextCheck<Context>("database");
 
 // Türkçe karakterler (ş, ğ, ı, ü...) HTML çıktısında &#x...; yerine olduğu gibi yazılsın.
 // <, >, &, " ve ' karakterleri yine encode edilir; XSS koruması değişmez.
+// ---------- E-posta bildirimi (yeni iletişim mesajları) ----------
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
+builder.Services.AddSingleton<ContactNotificationService>();
+builder.Services.AddSingleton<IContactNotificationQueue>(sp => sp.GetRequiredService<ContactNotificationService>());
+builder.Services.AddHostedService(sp => sp.GetRequiredService<ContactNotificationService>());
+
 builder.Services.AddWebEncoders(options =>
     options.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
 

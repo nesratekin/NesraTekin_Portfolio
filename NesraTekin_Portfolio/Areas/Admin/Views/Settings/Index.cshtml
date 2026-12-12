@@ -1,8 +1,36 @@
 ﻿@model SiteSetting
+@inject Microsoft.Extensions.Options.IOptionsMonitor<NesraTekin_Portfolio.Infrastructure.Email.EmailOptions> EmailOptions
 @{
     ViewData["Title"] = "Site, SEO ve CV Ayarları";
     var hasCv = !string.IsNullOrWhiteSpace(Model.CvFileUrl);
+    var email = EmailOptions.CurrentValue;
 }
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">E-posta bildirimi</h2>
+        @if (email.IsConfigured)
+        {
+            <p class="mb-2">
+                <i class="mdi mdi-check-circle text-success" aria-hidden="true"></i>
+                İletişim formundan gelen her yeni mesaj <strong>@email.NotificationTo</strong> adresine bildirilir
+                <small class="text-muted">(@email.SmtpHost:@email.SmtpPort)</small>.
+            </p>
+            <form method="post" asp-action="SendTestEmail" class="d-inline">
+                <button type="submit" class="btn btn-outline-primary btn-sm"><i class="mdi mdi-email-send" aria-hidden="true"></i> Test e-postası gönder</button>
+            </form>
+        }
+        else
+        {
+            <p class="mb-1">
+                <i class="mdi mdi-alert text-warning" aria-hidden="true"></i>
+                E-posta bildirimi şu an çalışmıyor: @email.MissingSettingDescription()
+            </p>
+            <p class="text-muted small mb-0">
+                Mesajlar yine kaydedilir ve bu panelde görünür. Kurulum adımları: <code>docs/LOCAL_SETUP.md</code> → "E-posta bildirimi".
+            </p>
+        }
+    </div>
+</div>
 <div class="card mb-4">
     <div class="card-body">
         <h2 class="card-title">CV</h2>

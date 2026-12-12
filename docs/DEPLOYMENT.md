@@ -111,6 +111,7 @@ Kaynak kodda hiçbir parola yoktur. Sunucuda şu ayarları tanımlamanız gereki
 | Veritabanı bağlantısı | `ConnectionStrings__DefaultConnection` | `Server=SUNUCU;Database=DB_ADI;User Id=KULLANICI;Password=...;Encrypt=True;TrustServerCertificate=True` |
 | İlk admin e-postası | `AdminSeed__Email` | `admin@nesratekin.com` |
 | İlk admin şifresi | `AdminSeed__Password` | (en az 10 karakter; büyük/küçük harf, rakam, sembol) |
+| E-posta bildirimi şifresi (iCloud uygulamaya özel şifre) | `Email__Password` | `xxxx-xxxx-xxxx-xxxx` (bkz. LOCAL_SETUP.md → "E-posta bildirimi") |
 | İzin verilen alan adları | `AllowedHosts` | `nesratekin.com;www.nesratekin.com` |
 | Ortam | `ASPNETCORE_ENVIRONMENT` | `Production` (projedeki `web.config` bunu zaten ayarlar) |
 | Reverse proxy arkasında mı? | `ReverseProxy__Enabled` | `true` (yalnızca Nginx/Cloudflare gibi bir proxy HTTPS'i sonlandırıyorsa) |
@@ -313,7 +314,8 @@ ana adrese **301** ile yönlendirin.
 - [ ] `AdminSeed__Password` ayarı sunucudan silindi
 - [ ] Panelden test görseli yüklendi ve sitede göründü (yazma izni doğru)
 - [ ] CV yüklendi; `/cv` indiriliyor
-- [ ] İletişim formundan test mesajı gönderildi ve panelde görüldü
+- [ ] İletişim formundan test mesajı gönderildi, panelde görüldü ve bildirim e-postası geldi
+      (bazı paylaşımlı hostingler dışarıya SMTP bağlantısını engeller; gelmezse firmaya 587 portunu sorun)
 - [ ] Site adresi (9. bölüm) girildi; `view-source` ile `canonical` etiketi doğru
 - [ ] `https://alanadiniz.com/robots.txt` ve `/sitemap.xml` doğru adresi gösteriyor
 - [ ] https://securityheaders.com ve https://www.ssllabs.com/ssltest ile kontrol edildi

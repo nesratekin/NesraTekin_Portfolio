@@ -91,6 +91,34 @@ dotnet user-secrets list --project NesraTekin_Portfolio
 > kaydedildi ve hesap oluşturuldu. Şifreyi görmek için `dotnet user-secrets list --project NesraTekin_Portfolio`
 > komutunu çalıştırın; ilk girişten sonra panelden değiştirin.
 
+### E-posta bildirimi (yeni mesajlar → nesrartekin@icloud.com)
+
+İletişim formundan gelen her yeni mesaj, iCloud'un SMTP sunucusu üzerinden **nesrartekin@icloud.com**
+adresine e-postayla bildirilir. E-postayı yanıtladığınızda yanıt doğrudan mesajı gönderen kişiye gider.
+Adres ve sunucu ayarları `appsettings.json` → `Email` bölümündedir. Tek eksik, Apple'ın verdiği
+**uygulamaya özel şifre**dir. Bu şifre güvenlik nedeniyle koda yazılmaz.
+
+1. https://account.apple.com adresinde Apple hesabınızla giriş yapın. Hesapta iki adımlı doğrulama açık olmalı.
+2. **Giriş ve Güvenlik → Uygulamaya Özel Şifreler** bölümünde yeni bir şifre oluşturun (ad: `Portfolyo`).
+   `xxxx-xxxx-xxxx-xxxx` biçiminde bir şifre gösterilir.
+3. Şifreyi kaydedin (**PowerShell**, proje klasöründe):
+
+   ```powershell
+   dotnet user-secrets set "Email:Password" "xxxx-xxxx-xxxx-xxxx" --project NesraTekin_Portfolio
+   ```
+
+4. Uygulamayı yeniden başlatın. **Admin → Site, SEO ve CV → E-posta bildirimi → "Test e-postası gönder"**
+   düğmesiyle deneyin. Test e-postası birkaç saniye içinde gelmelidir; gelmezse gereksiz klasörünü de kontrol edin.
+
+Notlar:
+- Apple hesap şifrenizi değil, **uygulamaya özel şifreyi** kullanın. Apple hesap şifresi çalışmaz.
+- iCloud, gönderen adresi olarak yalnızca kendi adresinize izin verir. Bu yüzden bildirimler kendi adresinizden
+  kendinize gelir; ziyaretçinin adresi **Yanıtla** alanında yer alır.
+- E-posta gönderilemese bile mesaj kaybolmaz: veritabanına kaydedilir ve panelde görünür. Hata ayrıntısı
+  `Logs` klasöründeki log dosyasına yazılır.
+- Bildirim adresini değiştirmek için `appsettings.json` → `Email:NotificationTo`. Başka bir posta servisi
+  kullanacaksanız `SmtpHost`, `SmtpPort` ve `Username` alanlarını da değiştirin.
+
 ---
 
 ## 4. Veritabanını oluşturma

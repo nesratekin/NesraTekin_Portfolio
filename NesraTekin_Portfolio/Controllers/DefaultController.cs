@@ -3,6 +3,7 @@ using EntityLayer.Concrete;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using NesraTekin_Portfolio.Infrastructure;
+using NesraTekin_Portfolio.Infrastructure.Email;
 using NesraTekin_Portfolio.Models;
 
 namespace NesraTekin_Portfolio.Controllers
@@ -13,14 +14,16 @@ namespace NesraTekin_Portfolio.Controllers
         private readonly IMessageService _messageService;
         private readonly ISiteContextProvider _siteContext;
         private readonly IFileStorageService _storage;
+        private readonly IContactNotificationQueue _notifications;
         private readonly ILogger<DefaultController> _logger;
 
         public DefaultController(IMessageService messageService, ISiteContextProvider siteContext,
-            IFileStorageService storage, ILogger<DefaultController> logger)
+            IFileStorageService storage, IContactNotificationQueue notifications, ILogger<DefaultController> logger)
         {
             _messageService = messageService;
             _siteContext = siteContext;
             _storage = storage;
+            _notifications = notifications;
             _logger = logger;
         }
 
@@ -49,13 +52,21 @@ namespace NesraTekin_Portfolio.Controllers
                 return ContactResult(isAjax, false, string.Join(" ", errors), StatusCodes.Status400BadRequest);
             }
 
-            _messageService.TAdd(new Message
+            var message = new Message
             {
                 Name = form.Name,
                 Mail = form.Email,
                 Subject = form.Subject,
                 Content = form.Message
-            });
+            };
+            _messageService.TAdd(message);
+
+            // E-posta bildirimi arka planda gönderilir; ziyaretçi beklemez, hata olsa da mesaj kayıtlıdır.
+            var adminUrl = message.MessageID > 0
+                ? Url.Action("Detail", "Message", new { area = "Admin", id = message.MessageID }, Request.Scheme)
+                : null;
+            _notifications.TryEnqueue(new ContactNotification(
+                message.MessageID, message.Name, message.Mail, message.Subject, message.Content, message.Date, adminUrl));
 
             return ContactResult(isAjax, true, "Thank you! Your message has been sent. I will get back to you as soon as possible.");
         }

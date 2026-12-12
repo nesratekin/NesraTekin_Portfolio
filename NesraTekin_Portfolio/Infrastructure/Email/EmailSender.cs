@@ -1,0 +1,69 @@
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using Microsoft.Extensions.Options;
+using MimeKit;
+
+namespace NesraTekin_Portfolio.Infrastructure.Email
+{
+    /// <summary>Gönderilecek e-posta (düz metin).</summary>
+    public sealed record EmailMessage(string To, string Subject, string TextBody, string ReplyToAddress = null, string ReplyToName = null);
+
+    public interface IEmailSender
+    {
+        /// <summary>E-postayı gönderir; hata olursa istisna fırlatır.</summary>
+        Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default);
+    }
+
+    /// <summary>MailKit ile SMTP üzerinden gönderim (iCloud, Gmail, Outlook, hosting SMTP'si vb.).</summary>
+    public sealed class SmtpEmailSender : IEmailSender
+    {
+        private readonly IOptionsMonitor<EmailOptions> _options;
+
+        public SmtpEmailSender(IOptionsMonitor<EmailOptions> options) => _options = options;
+
+        public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(message);
+            var options = _options.CurrentValue;
+            if (!options.IsConfigured)
+            {
+                throw new InvalidOperationException(options.MissingSettingDescription());
+            }
+
+            var mime = new MimeMessage();
+            mime.From.Add(new MailboxAddress(options.FromName ?? string.Empty, options.EffectiveFromAddress));
+            mime.To.Add(MailboxAddress.Parse(message.To));
+            if (!string.IsNullOrWhiteSpace(message.ReplyToAddress) &&
+                MailboxAddress.TryParse(message.ReplyToAddress, out var replyTo))
+            {
+                replyTo.Name = EmailText.SingleLine(message.ReplyToName, 100);
+                mime.ReplyTo.Add(replyTo);
+            }
+
+            mime.Subject = EmailText.SingleLine(message.Subject, 200);
+            mime.Body = new TextPart("plain") { Text = message.TextBody };
+
+            using var client = new SmtpClient { Timeout = options.TimeoutSeconds * 1000 };
+            var security = options.UseStartTls ? SecureSocketOptions.StartTls : SecureSocketOptions.SslOnConnect;
+            await client.ConnectAsync(options.SmtpHost, options.SmtpPort, security, cancellationToken);
+            await client.AuthenticateAsync(options.EffectiveUsername, options.Password, cancellationToken);
+            await client.SendAsync(new SmtpSendRequest(mime), cancellationToken);
+            await client.DisconnectAsync(true, cancellationToken);
+        }
+    }
+
+    internal static class EmailText
+    {
+        /// <summary>Başlık alanları için: satır sonlarını kaldırır (header injection'a karşı) ve kısaltır.</summary>
+        public static string SingleLine(string value, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return string.Empty;
+            }
+
+            var clean = new string(value.Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
+            return clean.Length > maxLength ? clean[..maxLength] : clean;
+        }
+    }
+}

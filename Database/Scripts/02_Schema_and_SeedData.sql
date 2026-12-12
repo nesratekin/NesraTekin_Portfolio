@@ -597,3 +597,26 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261212135910_SiteTitleNesraTekin'
+)
+BEGIN
+    EXEC(N'UPDATE [SiteSettings] SET [SiteTitle] = N''Nesra Tekin''
+    WHERE [SiteSettingID] = 1;
+    SELECT @@ROWCOUNT');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261212135910_SiteTitleNesraTekin'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261212135910_SiteTitleNesraTekin', N'10.0.16');
+END;
+
+COMMIT;
+GO
+
