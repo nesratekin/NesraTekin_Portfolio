@@ -151,3 +151,16 @@ img.avatar {
     transition: none;
   }
 }
+
+/* Portfolyo: 4'ten az proje varken kartları ortala (masonry kullanılmaz) */
+.grid.grid-centered {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.grid.grid-centered .grid-sizer {
+  display: none;
+}
+.grid.grid-centered .grid-item {
+  float: none;
+}

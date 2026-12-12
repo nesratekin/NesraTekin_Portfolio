@@ -4,7 +4,8 @@
         <div class="text-center mb-5">
             <h2 id="portfolio-title" class="marker marker-center">Portfolio</h2>
         </div>
-        <div class="grid pb-3" data-aos="zoom-in-up" data-aos-delay="100">
+        @* 4'ten az proje varsa tek satır ortalanır; 4 ve üzerinde şablonun masonry düzeni kullanılır. *@
+        <div class="grid pb-3@(Model.Count < 4 ? " grid-centered" : "")" data-aos="zoom-in-up" data-aos-delay="100">
             <div class="grid-sizer"></div>
             @foreach (var item in Model)
             {

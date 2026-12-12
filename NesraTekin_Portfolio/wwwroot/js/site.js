@@ -54,7 +54,7 @@
 
   // ---------- Portfolyo: masonry ızgara ----------
   var grid = document.querySelector(".grid");
-  if (grid && window.imagesLoaded && window.Masonry) {
+  if (grid && !grid.classList.contains("grid-centered") && window.imagesLoaded && window.Masonry) {
     imagesLoaded(grid, function () {
       new Masonry(grid, { itemSelector: ".grid-item", percentPosition: true, horizontalOrder: true });
     });
