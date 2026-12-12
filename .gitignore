@@ -373,3 +373,6 @@ FodyWeavers.xsd
 .env.*
 # Yedek dosyaları
 *.bak
+
+# Yayın paketi arşivi
+/publish*.zip
