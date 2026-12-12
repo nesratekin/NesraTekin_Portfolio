@@ -5,6 +5,9 @@
     <UserSecretsId>nesratekin-portfolio-7c1f3b52-2b0e-4a43-9d1e-5f0a8b6c4e21</UserSecretsId>
     <!-- Kütüphanelerin yalnızca Türkçe ve İngilizce kaynak dosyaları yayına alınır -->
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
+    <!-- Derleme çıktısı farklı bir klasöre yönlendirildiğinde (BaseOutputPath) eski bin/obj içerikleri
+         proje dosyası sanılıp yayın paketine girmesin. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;publish/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -168,6 +168,20 @@ Yerelde panelden içerik girdiyseniz:
 | **Yedekten geri yükleme** | Kendi sunucunuz veya panelin `.bak` yükleme özelliği varsa: yerelde `Database\Scripts\04_Backup.sql`, sunucuda geri yükleme. |
 | **SSMS → Generate Scripts** | `.bak` yüklenemiyorsa: yerel veritabanına sağ tık → *Tasks → Generate Scripts* → tüm tablolar → *Advanced → Types of data to script: Schema and data* → oluşan `.sql` dosyasını sunucudaki **boş** veritabanında çalıştırın. |
 | **İçeriği panelden yeniden girme** | İçerik azsa en temiz yol. |
+| **Uygulama içi tek seferlik aktarım** | Uzak SQL bağlantısı kapalı paylaşımlı hostinglerde (ör. Plesk, 1433 portu dışarı kapalı). Aşağıya bakın. |
+
+**Uygulama içi tek seferlik aktarım:**
+
+1. Yerelde içerik tablolarından (kimlik tabloları, mesajlar ve migration geçmişi **hariç**) tek komutluk bir
+   `content-import.sql` dosyası üretin. Dosyada `GO` olmamalı; önce tabloları silip sonra `IDENTITY_INSERT` ile
+   aynı kimlik değerleriyle eklemeli.
+2. Sunucuda `App_Data\import\content-import.sql` olarak yükleyin. Yol `DataImport:Path` ayarıyla değiştirilebilir.
+3. Uygulamayı yeniden başlatın (ör. `web.config` dosyasını açıp kaydedin).
+4. Uygulama dosyayı açılışta **tek transaction** içinde çalıştırır:
+   - Başarılı olursa dosyanın adına `.done-<zaman>` eklenir.
+   - Hata olursa hiçbir değişiklik kalmaz ve dosyanın adına `.failed-<zaman>` eklenir; hata `Logs\` altındaki
+     loga yazılır.
+5. İşlem bitince bu dosyaları sunucudan silin.
 
 **Yüklenen dosyaları da taşıyın:** yerel `NesraTekin_Portfolio\App_Data\uploads\` klasörünün içeriğini sunucuda
 uygulama klasöründeki `App_Data\uploads\` altına kopyalayın. Veritabanındaki görsel yolları bu dosyalara işaret eder.

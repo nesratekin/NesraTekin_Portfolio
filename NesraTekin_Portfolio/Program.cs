@@ -204,6 +204,7 @@ app.MapControllerRoute(
     pattern: "{controller=Default}/{action=Index}/{id?}");
 
 await app.InitializeDatabaseAsync();
+await app.ImportPendingContentAsync();
 
 app.Run();
 

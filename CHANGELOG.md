@@ -1,5 +1,12 @@
 # Değişiklik Listesi
 
+## 2.3.0 – 2026-12-12
+- **Tek seferlik içerik aktarımı:** uygulama açılışta `App_Data/import/content-import.sql` dosyasını varsa tek
+  transaction içinde çalıştırır, sonra dosyayı `.done-*` (hata olursa `.failed-*`) olarak işaretler. Uzak SQL
+  bağlantısı olmayan paylaşımlı hostinglerde yerel içeriği taşımak için kullanılır. 3 test eklendi.
+- **Yayın paketi düzeltmesi:** derleme çıktısı başka klasöre yönlendirildiğinde projedeki eski `bin/` içeriği
+  yayın paketine giriyordu; `bin`, `obj` ve `publish` klasörleri artık proje öğelerinden hariç.
+
 ## 2.2.0 – 2026-12-12
 - **Proje detay penceresi:** projeye tıklanınca aynı sayfada açılan pencere (modal) gösteriliyor.
   - İçeriği: büyük görsel, varsa ek görseller için küçük resimler, açıklamanın tamamı, platform ve
