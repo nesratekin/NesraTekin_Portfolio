@@ -46,7 +46,7 @@
     collapseEl.querySelectorAll(".nav-link").forEach(function (link) {
       link.addEventListener("click", function () {
         if (collapseEl.classList.contains("show") && window.bootstrap) {
-          bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
+          (bootstrap.Collapse.getInstance(collapseEl) || new bootstrap.Collapse(collapseEl, { toggle: false })).hide();
         }
       });
     });
@@ -60,30 +60,95 @@
     });
   }
 
-  // ---------- Portfolyo: görsel galerisi ----------
-  function escapeHtml(value) {
-    var div = document.createElement("div");
-    div.textContent = value == null ? "" : String(value);
-    return div.innerHTML;
+  // ---------- Portfolyo: proje detay penceresi (aynı sayfada, modal) ----------
+  // Tüm metinler textContent ile yazılır (HTML olarak yorumlanmaz). Yalnızca site içi yollar ve http(s) adresleri kabul edilir (javascript: vb. engellenir).
+  function safeUrl(value, allowRelative) {
+    if (!value) return null;
+    var url = String(value).trim();
+    if (allowRelative && url.charAt(0) === "/" && url.charAt(1) !== "/") return url;
+    return /^https?:\/\//i.test(url) ? url : null;
   }
 
-  document.querySelectorAll(".portfolio-open[data-gallery]").forEach(function (button) {
-    button.addEventListener("click", function (event) {
-      event.preventDefault();
-      if (!window.BigPicture) return;
-      var items;
+  var modalEl = document.getElementById("portfolio-modal");
+  if (modalEl && window.bootstrap) {
+    // Şablondaki Bootstrap 5.0.1'de getOrCreateInstance yok (5.1'de geldi).
+    var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    var field = function (name) { return modalEl.querySelector('[data-field="' + name + '"]'); };
+    var current = null;
+
+    function showImage(index) {
+      if (!current || !current.images.length) return;
+      var image = current.images[index];
+      var img = field("image");
+      img.src = image.src;
+      img.alt = image.caption || current.name || "";
+      img.dataset.index = index;
+      field("caption").textContent = current.images.length > 1 ? image.caption || "" : "";
+      field("thumbs").querySelectorAll("button").forEach(function (thumb, i) {
+        thumb.classList.toggle("active", i === index);
+        thumb.setAttribute("aria-pressed", i === index ? "true" : "false");
+      });
+    }
+
+    function setLink(name, url) {
+      var link = field(name);
+      var safe = safeUrl(url, false);
+      link.classList.toggle("d-none", !safe);
+      if (safe) link.href = safe; else link.removeAttribute("href");
+    }
+
+    function openProject(figure) {
+      var data;
       try {
-        items = JSON.parse(button.dataset.gallery);
+        data = JSON.parse(figure.dataset.project);
       } catch (e) {
         return;
       }
-      // Açıklamalar HTML olarak yorumlanmasın (XSS koruması)
-      var gallery = items.map(function (item) {
-        return { src: item.src, caption: escapeHtml(item.caption) };
+      data.images = (data.images || []).filter(function (i) { return safeUrl(i.src, true); });
+      current = data;
+
+      field("platform").textContent = data.platform || "";
+      modalEl.querySelector("#portfolio-modal-title").textContent = data.name || "";
+      field("description").textContent = data.description || "";
+      setLink("projectUrl", data.projectUrl);
+      setLink("sourceUrl", data.sourceUrl);
+
+      var thumbs = field("thumbs");
+      thumbs.textContent = "";
+      if (data.images.length > 1) {
+        data.images.forEach(function (image, index) {
+          var thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "portfolio-thumb";
+          thumb.setAttribute("aria-label", "Show image " + (index + 1) + ": " + (image.caption || ""));
+          var img = document.createElement("img");
+          img.src = image.src;
+          img.alt = "";
+          img.loading = "lazy";
+          thumb.appendChild(img);
+          thumb.addEventListener("click", function () { showImage(index); });
+          thumbs.appendChild(thumb);
+        });
+      }
+      showImage(0);
+      modal.show();
+    }
+
+    // Kartın herhangi bir yerine (görsel veya açıklama katmanı) tıklanınca pencere açılır.
+    document.querySelectorAll(".portfolio-item[data-project]").forEach(function (figure) {
+      figure.addEventListener("click", function (event) {
+        if (event.target.closest("a")) return;
+        event.preventDefault();
+        openProject(figure);
       });
-      BigPicture({ el: button.querySelector("img") || button, gallery: gallery, position: 0 });
     });
-  });
+
+    // Pencere kapanınca büyük görseli boşalt (bir sonraki projede eski görsel bir an görünmesin).
+    modalEl.addEventListener("hidden.bs.modal", function () {
+      field("image").removeAttribute("src");
+      current = null;
+    });
+  }
 
   // ---------- İletişim formu (sayfa yenilenmeden gönderim) ----------
   var form = document.getElementById("contact-form");

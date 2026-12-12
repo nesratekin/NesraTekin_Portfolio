@@ -1,5 +1,16 @@
 # Değişiklik Listesi
 
+## 2.2.0 – 2026-12-12
+- **Proje detay penceresi:** projeye tıklanınca aynı sayfada açılan pencere (modal) gösteriliyor.
+  - İçeriği: büyük görsel, varsa ek görseller için küçük resimler, açıklamanın tamamı, platform ve
+    "Live demo" / "Source code" bağlantıları.
+  - Esc, ✕ veya dışarı tıklama ile kapanır; yeni sayfa açılmaz.
+  - Kart üzerindeki özet 2 satır ve "View details" ile gösteriliyor.
+- **Hata düzeltmesi:** şablondaki Bootstrap 5.0.1'de bulunmayan `getOrCreateInstance` kullanıldığı için
+  mobil menü bağlantıya tıklanınca kapanmıyor ve hata veriyordu; 5.0 uyumlu koda çevrildi.
+- Kullanılmayan BigPicture kütüphanesi sayfadan kaldırıldı.
+- 4'ten az proje varken portfolyo kartları ortalanıyor.
+
 ## 2.1.0 – 2026-12-12
 - **E-posta bildirimi:** iletişim formundan gelen her yeni mesaj iCloud SMTP üzerinden
   `nesratekin@icloud.com` adresine bildiriliyor.

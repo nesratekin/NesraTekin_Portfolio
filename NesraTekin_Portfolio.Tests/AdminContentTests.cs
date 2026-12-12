@@ -154,6 +154,35 @@ namespace NesraTekin_Portfolio.Tests
         }
 
         [Fact]
+        public async Task Portfolio_FullDescription_IsAvailableInDetailModal()
+        {
+            using var client = await LoggedInClientAsync();
+            var longDescription = "Start of the description. " + string.Concat(Enumerable.Repeat("Lorem ipsum dolor sit amet. ", 20)) + "END-OF-DESCRIPTION";
+            using (var create = await client.PostFormAsync("/Admin/Portfolio/Create", "/Admin/Portfolio/Create", new Dictionary<string, string>
+            {
+                ["PortfolioName"] = "Modal Project",
+                ["PortfolioDescription"] = longDescription,
+                ["PortfolioSourceUrl"] = "https://github.com/example/repo",
+                ["PortfolioStatus"] = "true",
+                ["DisplayOrder"] = "9"
+            }))
+            {
+                Assert.Equal(HttpStatusCode.Redirect, create.StatusCode);
+            }
+
+            var home = await client.GetOkAsync("/");
+            Assert.Contains("id=\"portfolio-modal\"", home);
+            Assert.Contains("data-project=\"", home);
+            Assert.Contains("END-OF-DESCRIPTION", home);
+            Assert.Contains("https://github.com/example/repo", home);
+            Assert.DoesNotContain("BigPicture.min.js", home);
+
+            var id = FindEditId(await client.GetOkAsync("/Admin/Portfolio"), "Portfolio", "Modal Project");
+            using var delete = await client.PostFormAsync($"/Admin/Portfolio/Delete/{id}", "/Admin/Portfolio", new Dictionary<string, string>());
+            Assert.Equal(HttpStatusCode.Redirect, delete.StatusCode);
+        }
+
+        [Fact]
         public async Task HiddenPortfolio_IsNotShownOnSite()
         {
             using var client = await LoggedInClientAsync();

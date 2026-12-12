@@ -18,16 +18,24 @@
                     ? firstImage.Caption
                     : item.PortfolioName;
 
-                // Galeri: kapak + ek görseller. Açıklamalar JS tarafında HTML olarak değil, metin olarak işlenir.
-                var gallery = new List<object> { new { src = cover, caption = coverCaption } };
-                gallery.AddRange(item.Images
+                // Detay penceresinin verisi. JS tarafında yalnızca metin olarak (textContent) işlenir.
+                var images = new List<object> { new { src = cover, caption = coverCaption } };
+                images.AddRange(item.Images
                     .Where(i => i.ImageUrl != cover)
                     .Select(i => new { src = i.ImageUrl, caption = string.IsNullOrWhiteSpace(i.Caption) ? item.PortfolioName : i.Caption }));
-                var galleryJson = System.Text.Json.JsonSerializer.Serialize(gallery);
+                var projectJson = System.Text.Json.JsonSerializer.Serialize(new
+                {
+                    name = item.PortfolioName,
+                    platform = item.PortfolioPlatform,
+                    description = item.PortfolioDescription,
+                    projectUrl = item.PortfolioProjectUrl,
+                    sourceUrl = item.PortfolioSourceUrl,
+                    images
+                });
 
                 <div class="grid-item">
-                    <figure class="portfolio-item">
-                        <button type="button" class="portfolio-open" data-gallery="@galleryJson" aria-label="View images of @item.PortfolioName">
+                    <figure class="portfolio-item" data-project="@projectJson">
+                        <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-label="View details of @item.PortfolioName">
                             <img src="@cover" alt="@item.PortfolioName" loading="lazy" decoding="async" />
                         </button>
                         <figcaption>
@@ -41,23 +49,53 @@
                                 <p class="portfolio-description">@item.PortfolioDescription</p>
                             }
                             <div class="portfolio-links">
-                                @if (!string.IsNullOrWhiteSpace(item.PortfolioProjectUrl))
+                                <span class="portfolio-more">View details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                @if (images.Count > 1)
                                 {
-                                    <a href="@item.PortfolioProjectUrl" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live</a>
-                                }
-                                @if (!string.IsNullOrWhiteSpace(item.PortfolioSourceUrl))
-                                {
-                                    <a href="@item.PortfolioSourceUrl" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                                }
-                                @if (gallery.Count > 1)
-                                {
-                                    <span class="text-muted"><i class="far fa-images" aria-hidden="true"></i> @gallery.Count</span>
+                                    <span class="text-muted"><i class="far fa-images" aria-hidden="true"></i> @images.Count</span>
                                 }
                             </div>
                         </figcaption>
                     </figure>
                 </div>
             }
+        </div>
+    </div>
+
+    @* Proje detay penceresi (tek bir pencere; içeriği tıklanan projeye göre JS ile doldurulur) *@
+    <div class="modal fade" id="portfolio-modal" tabindex="-1" aria-labelledby="portfolio-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h3 class="modal-title h4 mb-0" id="portfolio-modal-title"></h3>
+                        <p class="text-muted text-small mb-0" data-field="platform"></p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-lg-7">
+                            <figure class="mb-0">
+                                <img class="img-fluid rounded portfolio-modal-image" data-field="image" src="" alt="" />
+                                <figcaption class="text-muted text-small mt-2 text-center" data-field="caption"></figcaption>
+                            </figure>
+                            <div class="portfolio-thumbs mt-2" data-field="thumbs"></div>
+                        </div>
+                        <div class="col-lg-5">
+                            <p class="preserve-lines mb-3" data-field="description"></p>
+                            <div class="d-flex flex-wrap gap-2" data-field="links">
+                                <a class="btn btn-primary btn-sm d-none" data-field="projectUrl" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt me-1" aria-hidden="true"></i> Live demo
+                                </a>
+                                <a class="btn btn-outline-dark btn-sm d-none" data-field="sourceUrl" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-github me-1" aria-hidden="true"></i> Source code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
