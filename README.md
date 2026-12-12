@@ -1,4 +1,25 @@
-# Nesra Tekin – Kişisel Portfolyo Sitesi
+# Nesra Tekin – Personal Portfolio Website
+
+**Live:** https://nesratekin.com
+
+![Home page](docs/images/home.png)
+
+My personal portfolio website, built with **ASP.NET Core MVC (.NET 10)** using an N-tier architecture
+(Entity, Data Access, Business and Web layers). All content is managed from a secure admin panel.
+
+- **Admin panel:** about, experience, education, skills, certificates, projects, CV and SEO settings, built on ASP.NET Core Identity.
+- **Contact form:** with e-mail notifications (SMTP, background queue) and spam/rate-limit protection.
+- **Project detail modal:** opens on the same page, with an image gallery.
+- **SEO:** sitemap.xml, robots.txt, canonical URLs, Open Graph and JSON-LD structured data.
+- **Security:** CSP and HSTS headers, CSRF protection, account lockout, upload validation, no secrets in source code.
+- **Tests:** 77 integration tests (xUnit + WebApplicationFactory on a throw-away SQL Server database).
+- **Tech:** C#, ASP.NET Core MVC, EF Core 10, SQL Server, Serilog, Bootstrap 5, MailKit.
+
+First built with .NET 5 during my internship, later upgraded to .NET 10.
+
+---
+
+## Türkçe
 
 ASP.NET Core MVC (.NET 10 LTS) ile geliştirilmiş, admin paneli üzerinden yönetilen kişisel portfolyo sitesi.
 
@@ -45,7 +66,7 @@ NesraTekin_Portfolio2/
 Ayrıntılı anlatım: **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**
 
 ```powershell
-# PowerShell – proje klasöründe (C:\Users\Ness\Desktop\NesraTekin_Portfolio2)
+# PowerShell – projeyi klonladığınız klasörde
 dotnet tool restore
 dotnet user-secrets set "AdminSeed:Email" "admin@ornek.com" --project NesraTekin_Portfolio
 dotnet user-secrets set "AdminSeed:Password" "Guclu-Bir-Sifre-2026!" --project NesraTekin_Portfolio

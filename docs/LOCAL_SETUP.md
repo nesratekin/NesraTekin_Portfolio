@@ -10,11 +10,11 @@ belirtilmiştir:
 | **SSMS** | SQL Server Management Studio → sunucuya bağlan → *New Query* |
 | **VS** | Visual Studio 2026 (Community ücretsizdir) |
 
-Proje klasörü bu rehberde `C:\Users\Ness\Desktop\NesraTekin_Portfolio2` olarak geçer.
+Komutlar, projeyi klonladığınız klasörde çalıştırılır (bu rehberde `<proje-klasörü>` olarak geçer).
 PowerShell'de bu klasöre geçmek için:
 
 ```powershell
-cd C:\Users\Ness\Desktop\NesraTekin_Portfolio2
+cd <proje-klasörü>
 ```
 
 ---
