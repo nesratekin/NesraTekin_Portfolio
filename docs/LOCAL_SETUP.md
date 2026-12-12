@@ -91,9 +91,9 @@ dotnet user-secrets list --project NesraTekin_Portfolio
 > kaydedildi ve hesap oluşturuldu. Şifreyi görmek için `dotnet user-secrets list --project NesraTekin_Portfolio`
 > komutunu çalıştırın; ilk girişten sonra panelden değiştirin.
 
-### E-posta bildirimi (yeni mesajlar → nesrartekin@icloud.com)
+### E-posta bildirimi (yeni mesajlar → nesratekin@icloud.com)
 
-İletişim formundan gelen her yeni mesaj, iCloud'un SMTP sunucusu üzerinden **nesrartekin@icloud.com**
+İletişim formundan gelen her yeni mesaj, iCloud'un SMTP sunucusu üzerinden **nesratekin@icloud.com**
 adresine e-postayla bildirilir. E-postayı yanıtladığınızda yanıt doğrudan mesajı gönderen kişiye gider.
 Adres ve sunucu ayarları `appsettings.json` → `Email` bölümündedir. Tek eksik, Apple'ın verdiği
 **uygulamaya özel şifre**dir. Bu şifre güvenlik nedeniyle koda yazılmaz.

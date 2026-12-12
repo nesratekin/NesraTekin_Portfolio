@@ -2,7 +2,7 @@
 
 ## 2.1.0 – 2026-12-12
 - **E-posta bildirimi:** iletişim formundan gelen her yeni mesaj iCloud SMTP üzerinden
-  `nesrartekin@icloud.com` adresine bildiriliyor.
+  `nesratekin@icloud.com` adresine bildiriliyor.
   - Gönderim arka planda yapılır; ziyaretçi beklemez.
   - Başarısız gönderim 3 kez denenir ve loglanır. Mesaj her durumda kaydedilir.
   - Ziyaretçinin adresi "Yanıtla" alanına eklenir.
